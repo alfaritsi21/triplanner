@@ -1,0 +1,33 @@
+import { Link, Navigate, Outlet } from 'react-router'
+import { useSession } from '../auth/AuthProvider'
+import { supabase } from '../lib/supabase'
+
+/* Kerangka halaman yang butuh login: penjaga sesi + header */
+export default function Layout() {
+  const session = useSession()
+
+  if (session === undefined) return <p className="p-4">Memuat…</p>
+  if (session === null) return <Navigate to="/login" replace />
+
+  // scope 'local': hanya keluar di app ini, sesi mawallet di perangkat lain tetap hidup
+  async function logout() {
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
+    if (error) alert(`Gagal keluar: ${error.message}`)
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl">
+      <header className="flex items-center justify-between border-b border-slate-200 px-4 py-2">
+        <Link to="/" className="py-2 text-lg font-bold">
+          Triplanner
+        </Link>
+        <button onClick={logout} data-testid="logout-button" className="px-2 py-2 text-sm text-slate-600">
+          Keluar
+        </button>
+      </header>
+      <main className="p-4">
+        <Outlet />
+      </main>
+    </div>
+  )
+}
