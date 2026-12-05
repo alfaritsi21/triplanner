@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Expense, Trip } from '../lib/types'
 import { useTripRows } from '../lib/useTripRows'
-import { daysLeft, spentByDay, totalSpent } from '../utils/budget'
+import { daysLeft, totalSpent } from '../utils/budget'
 import { toDateKey } from '../utils/date'
 import { totalEstimate } from '../utils/plan'
 import BudgetSummary from './BudgetSummary'
@@ -48,11 +48,9 @@ export default function TripBody({ trip }: { trip: Trip }) {
           trip={trip}
           items={plan.rows}
           setItems={plan.setRows}
-          spent={spentByDay(expenses.rows)}
-          reload={() => {
-            plan.reload()
-            expenses.reload() // hapus item rencana melepas tautan di pengeluaran
-          }}
+          expenses={expenses.rows}
+          // pengeluaran ikut dimuat: hapus item melepas tautan, selesai/batal selesai mengubah pengeluaran
+          reload={() => Promise.all([plan.reload(), expenses.reload()])}
         />
       ) : (
         <ExpenseList trip={trip} expenses={expenses.rows} items={plan.rows} onEdit={(expense) => setForm({ expense })} />

@@ -10,10 +10,10 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> &
 export default function RupiahInput({ value, onChange, className = 'input', ...rest }: Props) {
   return (
     <input
+      placeholder="0"
       {...rest}
       className={className}
       inputMode="numeric"
-      placeholder="0"
       value={value ? value.toLocaleString('id-ID') : ''}
       onChange={(e) => onChange(parseRupiah(e.target.value))}
     />
