@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { costDiff, newId, rowAmount, twoSteps } from './checkoff'
+import { checkoffWhen, costDiff, newId, rowAmount, twoSteps } from './checkoff'
+import { fromDateTimeInput, toDateKey } from './date'
 
 describe('costDiff', () => {
   it('lebih mahal dan lebih hemat', () => {
@@ -25,6 +26,31 @@ describe('rowAmount', () => {
   })
   it('selesai tanpa pengeluaran: tanpa biaya', () => {
     expect(rowAmount(item, [])).toEqual({})
+  })
+})
+
+describe('checkoffWhen', () => {
+  const item = { day_date: '2026-12-17', start_time: '13:00:00' }
+  const noon = new Date('2026-12-18T05:00:00Z') // 18 Des 12.00 WIB
+
+  it('hari lalu: tanggal dan jam item', () => {
+    expect(checkoffWhen(item, noon)).toBe('2026-12-17T13:00')
+  })
+  it('hari lalu tanpa jam: 12.00', () => {
+    expect(checkoffWhen({ ...item, start_time: null }, noon)).toBe('2026-12-17T12:00')
+  })
+  it('hari ini atau masa depan: kosong (= sekarang)', () => {
+    expect(checkoffWhen({ ...item, day_date: '2026-12-18' }, noon)).toBe('')
+    expect(checkoffWhen({ ...item, day_date: '2026-12-20' }, noon)).toBe('')
+  })
+  it('"hari ini" mengikuti tengah malam WIB, bukan UTC', () => {
+    expect(checkoffWhen(item, new Date('2026-12-17T16:59:00Z'))).toBe('') // 23.59 WIB, masih 17 Des
+    expect(checkoffWhen(item, new Date('2026-12-17T17:00:00Z'))).toBe('2026-12-17T13:00') // 00.00 WIB, sudah 18 Des
+  })
+  it('jam dini hari tetap dikelompokkan di tanggal item walau tanggal UTC-nya sehari sebelumnya', () => {
+    const spentAt = fromDateTimeInput(checkoffWhen({ ...item, start_time: '00:15:00' }, noon))
+    expect(spentAt).toBe('2026-12-16T17:15:00.000Z')
+    expect(toDateKey(spentAt)).toBe('2026-12-17')
   })
 })
 

@@ -1,10 +1,19 @@
-/* Menyelesaikan item rencana: selisih biaya, nominal di baris, dan penyimpanan dua langkah. */
+/* Menyelesaikan item rencana: selisih biaya, waktu catat, nominal di baris, dan penyimpanan dua langkah. */
+import { toDateKey } from './date'
 
 /* Selisih aktual terhadap estimasi. Kosong kalau tidak ada yang perlu disampaikan. */
 export function costDiff(actual: number, estimate: number) {
   if (actual <= 0 || estimate <= 0 || actual === estimate) return undefined
   return { over: actual > estimate, amount: Math.abs(actual - estimate) }
 }
+
+/*
+ * Waktu pengeluaran bawaan, dalam bentuk <input type="datetime-local"> (WIB). Kosong = sekarang.
+ * Hanya item dari hari yang sudah lewat memakai tanggal + jam rencananya (tanpa jam: 12.00),
+ * supaya realisasi per hari tetap benar.
+ */
+export const checkoffWhen = (item: { day_date: string; start_time: string | null }, now = new Date()) =>
+  item.day_date < toDateKey(now) ? `${item.day_date}T${item.start_time?.slice(0, 5) ?? '12:00'}` : ''
 
 /*
  * Nominal di baris timeline. linked = pengeluaran yang tertaut ke item itu.

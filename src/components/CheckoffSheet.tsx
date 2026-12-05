@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { CATEGORIES, type Category } from '../config/categories'
-import { formatRupiah } from '../config/format'
+import { formatRupiah, formatWeekday } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { PlanItem } from '../lib/types'
-import { costDiff, newId, twoSteps } from '../utils/checkoff'
+import { checkoffWhen, costDiff, newId, twoSteps } from '../utils/checkoff'
+import { fromDateTimeInput, toDateTimeInput } from '../utils/date'
 import Chips from './Chips'
+import Icon from './Icon'
 import RupiahInput from './RupiahInput'
 import Sheet from './Sheet'
 
@@ -23,11 +25,13 @@ export default function CheckoffSheet({
 }) {
   const [amount, setAmount] = useState(0)
   const [category, setCategory] = useState<Category>(item.category)
+  const [when, setWhen] = useState(() => checkoffWhen(item)) // kosong = sekarang
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   // satu id selama sheet terbuka: "coba lagi" menimpa baris yang sama, tidak menggandakan
   const [expenseId] = useState(newId)
   const diff = costDiff(amount, item.estimated_cost)
+  const [day, time] = (when || toDateTimeInput(new Date().toISOString())).split('T')
 
   const setDone = (is_done: boolean) => supabase.from('trip_plan_items').update({ is_done }).eq('id', item.id)
   const markDone = () => setDone(true).select('id').single()
@@ -44,12 +48,12 @@ export default function CheckoffSheet({
     if (amount <= 0 || busy) return
     setBusy(true)
     setError('')
-    // spent_at tidak dikirim: diisi waktu server sekarang, dikelompokkan sebagai WIB saat ditampilkan
+    // tanpa "when", spent_at tidak dikirim: diisi waktu server sekarang
     const failed = await twoSteps(
       () =>
         supabase
           .from('trip_expenses')
-          .upsert({ id: expenseId, trip_id: item.trip_id, plan_item_id: item.id, amount, category })
+          .upsert({ id: expenseId, trip_id: item.trip_id, plan_item_id: item.id, amount, category, ...(when && { spent_at: fromDateTimeInput(when) }) })
           .select('id')
           .single(),
       markDone,
@@ -111,6 +115,21 @@ export default function CheckoffSheet({
             </p>
           </div>
         </div>
+        <details className="group">
+          <summary className="flex min-h-11 list-none items-center justify-between gap-3 text-xs [&::-webkit-details-marker]:hidden" data-testid="checkoff-more">
+            <span className="text-muted" data-testid="checkoff-when-text">
+              Dicatat untuk {formatWeekday(day)} · {time.replace(':', '.')}
+            </span>
+            <span className="flex shrink-0 items-center gap-1 font-bold text-accent-ink">
+              Atur waktu
+              <Icon name="chevron" size={16} strokeWidth={2.4} className="group-open:rotate-180" />
+            </span>
+          </summary>
+          <label className="block pt-1">
+            <span className="field-label">Waktu (WIB), kosongkan untuk sekarang</span>
+            <input className="input" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} data-testid="checkoff-when" />
+          </label>
+        </details>
         <Chips legend="Kategori" testId="checkoff-category" options={CATEGORIES} value={category} onChange={setCategory} />
 
         <div className="sheet-footer space-y-2">
