@@ -30,16 +30,11 @@
   --color-handle: #e6d6c6;
 
   --color-peach: #fde9d9;
-  --color-sky-tile: #dff2fb;
   --color-sky-ink: #0369a1;
-  --color-violet-tile: #e8e3fb;
   --color-violet-ink: #5b21b6;
   --color-mint-tile: #dcf5e7;
   --color-mint-ink: #166534;
-  --color-mint-strong: #14532d;
   --color-pink-tile: #fce4ec;
-  --color-pink-ink: #9d174d;
-  --color-pink-strong: #831843;
   --color-brand: #be185d;
 
   /* jarak: samping layar & sheet, dalam kartu/tile/hero, dan baris di dalam kartu */
@@ -61,7 +56,6 @@
   --shadow-chip: 0 4px 10px -6px rgb(120 60 30 / 0.25);
   --shadow-chip-on: 0 8px 16px -8px rgb(194 65 12 / 0.45);
   --shadow-stuck: 0 6px 12px -8px rgb(120 60 30 / 0.35);
-  --shadow-mint: 0 12px 24px -14px rgb(22 101 52 / 0.45);
   --shadow-cta: 0 16px 32px -10px rgb(190 24 93 / 0.55), 0 4px 10px -4px rgb(220 38 38 / 0.35);
   --shadow-logo: 0 8px 16px -8px rgb(190 24 93 / 0.6);
   --shadow-inset: inset 0 2px 4px rgb(120 60 30 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.9);
@@ -106,7 +100,11 @@
     @apply rounded-card bg-white p-card shadow-card;
   }
   .btn {
-    @apply w-full rounded-full bg-linear-to-r from-[#dc2626] to-brand px-4 py-3.5 text-base font-extrabold text-white shadow-cta disabled:opacity-50;
+    @apply w-full rounded-full bg-ink px-4 py-3.5 text-base font-extrabold text-white disabled:opacity-50;
+  }
+  /* gradien CTA: hanya tombol Catat */
+  .btn-cta {
+    @apply flex h-13 items-center gap-2 rounded-full bg-linear-to-r from-[#dc2626] to-brand px-6 text-base font-extrabold text-white shadow-cta;
   }
   .btn-danger {
     @apply w-full rounded-full bg-danger px-4 py-3.5 text-base font-extrabold text-white disabled:opacity-50;

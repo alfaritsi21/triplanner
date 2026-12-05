@@ -8,9 +8,7 @@ const paths = {
   check: 'M20 6L9 17l-5-5',
   chevron: 'M6 9l6 6 6-6',
   logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
-  utensils: 'M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3M7 12v9M17 21V3c-2 0-4 2-4 6v4h4',
   pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
-  star: 'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z',
 }
 
 export type IconName = keyof typeof paths

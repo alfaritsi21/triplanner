@@ -43,12 +43,12 @@ export default function ExpenseList({
         .reverse()
         .map((day) => (
           <section key={day} className="card overflow-hidden p-0">
-            <div className="card-row flex items-center justify-between gap-3 bg-peach text-accent-ink">
+            <div className="card-row flex items-center justify-between gap-3 border-b border-line">
               <h2 className="text-[15px] font-extrabold">
                 {formatWeekday(day)}
-                {(day < trip.start_date || day > trip.end_date) && <span className="ml-2 text-xs font-semibold">Di luar tanggal trip</span>}
+                {(day < trip.start_date || day > trip.end_date) && <span className="ml-2 text-xs font-semibold text-muted">Di luar tanggal trip</span>}
               </h2>
-              <span className="shrink-0 text-xs font-bold">{formatRupiah(perDay[day])}</span>
+              <span className="shrink-0 text-xs text-muted">{formatRupiah(perDay[day])}</span>
             </div>
             <ul className="divide-y divide-line">
               {newest

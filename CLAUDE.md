@@ -8,6 +8,8 @@ UI berbahasa Indonesia, hanya IDR. Dipakai di HP saat jalan, di laptop saat mere
 - Tema **minimalis**: warna seperlunya, ruang kosong lega, satu fokus utama per layar.
 - Blok warna/pastel hanya untuk informasi yang penting (status budget). Info sekunder memakai
   teks atau ikon kecil yang tenang, bukan blok besar.
+- Warna penuh/berani **hanya** di hero status budget dan tombol Catat. Tombol lain gelap netral atau
+  putih; tombol hapus di dialog konfirmasi tetap merah. Penanda jenis memakai titik kecil (`TypeDot`).
 - Kartu putih tanpa border, diangkat shadow halus. Padding lega sesuai token.
 - Semua yang bisa diklik memakai cursor pointer, dan area kliknya besar (minimal 44px).
 - Referensi visual: `docs/design/triplanner-design.html`. Kalau bertentangan dengan prinsip

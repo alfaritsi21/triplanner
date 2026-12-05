@@ -1,16 +1,13 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { formatDate, formatRupiah, formatShort, formatWeekday } from '../config/format'
-import { PLAN_TYPES } from '../config/categories'
 import { supabase } from '../lib/supabase'
 import type { PlanItem, Trip } from '../lib/types'
 import { toDateKey, tripDays } from '../utils/date'
 import { sortItems, totalEstimate } from '../utils/plan'
 import CheckBox from './CheckBox'
 import PlanItemForm from './PlanItemForm'
+import TypeDot from './TypeDot'
 import MapsPin from './MapsPin'
-
-// warna titik timeline per jenis rencana
-const dot = { kuliner: 'bg-accent', tempat: 'bg-sky-ink', aktivitas: 'bg-violet-ink' }
 
 /* Rencana dikelompokkan per tanggal trip */
 export default function PlanDays({
@@ -34,16 +31,16 @@ export default function PlanDays({
   const today = toDateKey()
   const outsideSpent = Object.entries(spent).reduce((sum, [day, amount]) => (days.includes(day) ? sum : sum + amount), 0)
 
-  // Kepala kartu hari: judul di kiri, "realisasi / estimasi" di kanan
+  // Kepala kartu hari: tanggal di kiri, "realisasi / estimasi" kecil di kanan
   const head = (title: string, estimate: number, actual: number, isToday = false) => (
-    <div className="card-row flex items-center justify-between gap-3 bg-peach text-accent-ink">
+    <div className="card-row flex items-center justify-between gap-3">
       <h2 className="flex flex-wrap items-center gap-2 text-[15px] font-extrabold">
         {title}
         {isToday && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white">Hari ini</span>}
       </h2>
-      <p className="shrink-0 text-xs font-bold">
+      <p className="shrink-0 text-xs text-muted">
         <span className="sr-only">Realisasi </span>
-        <span className={actual > estimate ? 'text-danger' : ''} data-testid="day-spent">
+        <span className={estimate > 0 && actual > estimate ? 'font-bold text-danger' : ''} data-testid="day-spent">
           {formatShort(actual)}
         </span>
         {' / '}
@@ -73,7 +70,7 @@ export default function PlanDays({
       <span className="pointer-events-none relative flex w-2.5 shrink-0 justify-center self-stretch">
         {/* garis menyambung antar baris; dipotong di titik pertama dan terakhir */}
         <span aria-hidden="true" className="absolute -inset-y-row-y w-px bg-check group-first:top-1/2 group-last:bottom-1/2" />
-        <span role="img" aria-label={PLAN_TYPES[item.type].label} className={`relative my-auto size-2.5 rounded-full ring-2 ring-white ${dot[item.type]}`} />
+        <TypeDot type={item.type} className="relative my-auto ring-2 ring-white" />
       </span>
       <div className="min-w-0 flex-1">
         <p className={`text-sm font-bold break-words ${item.is_done ? 'text-muted line-through' : ''}`}>{item.title}</p>
@@ -102,7 +99,7 @@ export default function PlanDays({
           <section key={day} className="space-y-2.5" data-testid={`day-${day}`}>
             <div className="card overflow-hidden p-0">
               {head(formatWeekday(day), totalEstimate(list), spent[day] ?? 0, day === today)}
-              {list.length > 0 && <ul className="py-1">{list.map((i) => row(i))}</ul>}
+              {list.length > 0 && <ul className="border-t border-line py-1">{list.map((i) => row(i))}</ul>}
             </div>
             <button type="button" className="btn-dashed" onClick={() => setEditing({ day })} data-testid="plan-add">
               + Tambah rencana
@@ -114,7 +111,7 @@ export default function PlanDays({
       {(outside.length > 0 || outsideSpent > 0) && (
         <section className="card overflow-hidden p-0" data-testid="day-outside">
           {head('Di luar tanggal trip', totalEstimate(outside), outsideSpent)}
-          <ul className="py-1">
+          <ul className="border-t border-line py-1">
             {sortItems(outside)
               .sort((a, b) => a.day_date.localeCompare(b.day_date))
               .map((i) => row(i, true))}

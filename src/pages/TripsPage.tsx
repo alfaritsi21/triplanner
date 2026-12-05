@@ -50,6 +50,8 @@ export default function TripsPage() {
   const todaySpent = totalSpent(home.data?.expenses.filter((e) => e.trip_id === current?.id && toDateKey(e.spent_at) === today) ?? [])
   const todayPlan = home.data?.items.reduce((sum, i) => (i.trip_id === current?.id && i.day_date === today ? sum + i.estimated_cost : sum), 0) ?? 0
 
+  const overToday = todayPlan > 0 && todaySpent > todayPlan // tanpa rencana, tidak ada yang dilewati
+
   const row = 'card-row flex items-center gap-3 hover:bg-field'
   const list = 'card divide-y divide-line overflow-hidden p-0'
 
@@ -118,10 +120,12 @@ export default function TripsPage() {
         })}
 
         {current && home.data && (
-          <div className="rounded-tile bg-mint-tile p-card text-mint-ink shadow-mint" data-testid="tile-today">
-            <p className="text-xs font-bold">Pengeluaran hari ini</p>
-            <p className="mt-1 text-lg font-extrabold text-mint-strong">{formatRupiah(todaySpent)}</p>
-            <p className="mt-0.5 text-xs">dari rencana {formatShort(todayPlan)}</p>
+          <div className="card" data-testid="tile-today">
+            <p className="text-xs text-muted">Pengeluaran hari ini</p>
+            <p className={`mt-1 text-lg font-extrabold ${overToday ? 'text-danger' : ''}`}>{formatRupiah(todaySpent)}</p>
+            <p className={`mt-0.5 text-xs ${overToday ? 'font-semibold text-danger' : 'text-muted'}`}>
+              {overToday ? `lewat ${formatShort(todaySpent - todayPlan)} dari rencana ${formatShort(todayPlan)}` : `dari rencana ${formatShort(todayPlan)}`}
+            </p>
           </div>
         )}
 
@@ -139,7 +143,7 @@ export default function TripsPage() {
           <div className="card mt-8 space-y-4 text-center">
             <p className="text-lg font-extrabold">Belum ada trip.</p>
             <p className="text-sm text-muted">Mulai dengan nama, tanggal, dan budget.</p>
-            <Link to="/trips/new" className="btn block" data-testid="trip-new">
+            <Link to="/trips/new" className="btn block text-center" data-testid="trip-new">
               + Trip baru
             </Link>
           </div>

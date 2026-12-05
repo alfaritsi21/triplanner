@@ -4,7 +4,7 @@ import CheckBox from '../components/CheckBox'
 import MapsPin from '../components/MapsPin'
 import MoveToPlan from '../components/MoveToPlan'
 import PageHeader from '../components/PageHeader'
-import TypeIcon from '../components/TypeIcon'
+import TypeDot from '../components/TypeDot'
 import WishlistForm from '../components/WishlistForm'
 import { PLAN_TYPES } from '../config/categories'
 import { formatDate, formatRupiah } from '../config/format'
@@ -53,7 +53,7 @@ export default function WishlistPage() {
   return (
     <div className="space-y-3.5">
       <PageHeader title="Wishlist" />
-      <button type="button" className="btn" onClick={() => setForm({})} data-testid="wishlist-add">
+      <button type="button" className="btn-dashed" onClick={() => setForm({})} data-testid="wishlist-add">
         + Tambah wishlist
       </button>
 
@@ -63,7 +63,7 @@ export default function WishlistPage() {
         </p>
       )}
       {moved && (
-        <p role="status" className="rounded-tile bg-mint-tile p-card text-sm font-semibold text-mint-ink shadow-mint" data-testid="move-done">
+        <p role="status" className="card text-sm font-semibold text-mint-ink" data-testid="move-done">
           "{moved.name}" masuk rencana {formatDate(moved.day)} di{' '}
           <Link to={`/trips/${moved.trip.id}`} className="underline">
             {moved.trip.name}
@@ -78,7 +78,7 @@ export default function WishlistPage() {
         {items?.map((item) => (
           <li key={item.id} className="card relative flex items-start gap-3 hover:bg-field" data-testid="wishlist-item">
             <button type="button" className="row-button" aria-label={`Edit ${item.name}`} onClick={() => setForm({ item })} data-testid="wishlist-edit" />
-            <TypeIcon type={item.type} />
+            <TypeDot type={item.type} className="mt-[5px]" />
             <div className="min-w-0 flex-1">
               <p className={`text-sm font-bold break-words ${item.is_visited ? 'text-muted line-through' : ''}`}>{item.name}</p>
               <div className="flex items-center text-xs text-muted">
