@@ -50,3 +50,18 @@ export interface Expense {
   note: string
   created_at: string
 }
+
+export interface WishlistItem {
+  id: string
+  name: string
+  city: string
+  type: PlanType
+  estimated_cost: number
+  currency: string
+  maps_url: string | null
+  notes: string
+  is_visited: boolean
+  created_at: string
+}
+
+export type WishlistInput = Pick<WishlistItem, 'name' | 'city' | 'type' | 'estimated_cost' | 'maps_url' | 'notes'>

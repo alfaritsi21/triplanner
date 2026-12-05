@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, Outlet } from 'react-router'
+import { Link, Navigate, NavLink, Outlet } from 'react-router'
 import { useSession } from '../auth/AuthProvider'
 import { supabase } from '../lib/supabase'
 
@@ -20,9 +20,12 @@ export default function Layout() {
   return (
     <div className="mx-auto max-w-2xl">
       <header className="flex items-center justify-between border-b border-slate-200 px-4 py-2">
-        <Link to="/" className="py-2 text-lg font-bold">
+        <Link to="/" className="mr-auto py-2 text-lg font-bold">
           Triplanner
         </Link>
+        <NavLink to="/wishlist" data-testid="nav-wishlist" className="px-2 py-2 text-sm text-slate-600 aria-[current=page]:font-bold aria-[current=page]:text-emerald-700">
+          Wishlist
+        </NavLink>
         <button onClick={logout} data-testid="logout-button" className="px-2 py-2 text-sm text-slate-600">
           Keluar
         </button>

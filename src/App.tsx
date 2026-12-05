@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import TripDetailPage from './pages/TripDetailPage'
 import TripFormPage from './pages/TripFormPage'
 import TripsPage from './pages/TripsPage'
+import WishlistPage from './pages/WishlistPage'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
             <Route path="/trips/new" element={<TripFormPage />} />
             <Route path="/trips/:tripId" element={<TripDetailPage />} />
             <Route path="/trips/:tripId/edit" element={<TripFormPage />} />
+            <Route path="/wishlist" element={<WishlistPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
