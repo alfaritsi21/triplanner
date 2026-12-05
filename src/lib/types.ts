@@ -20,6 +20,7 @@ export type TripInput = Pick<Trip, 'name' | 'destination' | 'start_date' | 'end_
 export interface PlanItem {
   id: string
   trip_id: string
+  wishlist_id: string | null
   day_date: string
   start_time: string | null
   title: string
@@ -64,4 +65,4 @@ export interface WishlistItem {
   created_at: string
 }
 
-export type WishlistInput = Pick<WishlistItem, 'name' | 'city' | 'type' | 'estimated_cost' | 'maps_url' | 'notes'>
+export type WishlistInput = Pick<WishlistItem, 'name' | 'city' | 'type' | 'estimated_cost' | 'maps_url' | 'notes' | 'is_visited'>

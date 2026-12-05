@@ -6,7 +6,7 @@ import { toDateKey, tripDays } from '../utils/date'
 import { defaultDay, defaultTrip, toPlanItem } from '../utils/wishlist'
 import Sheet from './Sheet'
 
-/* Salin satu wishlist ke rencana trip. Wishlist-nya sendiri tidak berubah. */
+/* Salin satu wishlist ke rencana trip, dengan tautan wishlist_id. Baris wishlist-nya sendiri tidak berubah. */
 export default function MoveToPlan({
   wish,
   trips,

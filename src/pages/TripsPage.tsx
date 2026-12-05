@@ -14,6 +14,7 @@ import type { Trip } from '../lib/types'
 import { useHomeData } from '../lib/useHomeData'
 import { budgetSummary, finishBadge, totalSpent } from '../utils/budget'
 import { toDateKey, tripDays } from '../utils/date'
+import { countActive } from '../utils/wishlist'
 
 /* Beranda: trip berjalan, ringkasan hari ini, trip akan datang, dan trip selesai */
 export default function TripsPage() {
@@ -40,7 +41,7 @@ export default function TripsPage() {
   // tanpa trip berjalan, trip terdekat jadi kartu tersendiri dan tidak diulang di daftar
   const next = current ? undefined : upcoming[0]
   const later = next ? upcoming.slice(1) : upcoming
-  const wishes = home.data?.wishlist.length ?? 0
+  const wishes = home.data ? countActive(home.data.wishlist, home.data.items) : 0
 
   // undefined selama ringkasan belum termuat, supaya tidak tampil angka 0 yang menyesatkan
   const spentOf = (id: string) => home.data && totalSpent(home.data.expenses.filter((e) => e.trip_id === id))
@@ -63,7 +64,7 @@ export default function TripsPage() {
           <h1 className="text-xl font-extrabold">Triplanner</h1>
           <p className="text-[13px] text-muted">{formatLongDate(today)}</p>
         </div>
-        <Link to="/wishlist" className="icon-btn relative text-brand" aria-label={wishes ? `Wishlist, ${wishes} tempat` : 'Wishlist'} data-testid="nav-wishlist">
+        <Link to="/wishlist" className="icon-btn relative text-brand" aria-label={wishes ? `Wishlist, ${wishes} tempat aktif` : 'Wishlist'} data-testid="nav-wishlist">
           <Icon name="heart" />
           {wishes > 0 && (
             <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white" data-testid="wishlist-count">

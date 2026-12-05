@@ -6,7 +6,7 @@ import type { Expense, PlanItem, WishlistItem } from './types'
  * Ambil semua baris (hanya baca). Supabase memotong hasil di batas "max rows" (bawaan 1000),
  * jadi diambil per halaman supaya total tidak diam-diam kurang.
  */
-async function fetchAll<T>(table: string, columns: string): Promise<T[]> {
+export async function fetchAll<T>(table: string, columns: string): Promise<T[]> {
   const all: T[] = []
   for (;;) {
     const { data, error, count } = await supabase
@@ -21,9 +21,9 @@ async function fetchAll<T>(table: string, columns: string): Promise<T[]> {
 }
 
 type HomeData = {
-  items: Pick<PlanItem, 'trip_id' | 'day_date' | 'estimated_cost'>[]
+  items: Pick<PlanItem, 'trip_id' | 'day_date' | 'estimated_cost' | 'wishlist_id' | 'is_done'>[]
   expenses: Pick<Expense, 'trip_id' | 'amount' | 'spent_at'>[]
-  wishlist: Pick<WishlistItem, 'id'>[]
+  wishlist: Pick<WishlistItem, 'id' | 'is_visited'>[]
 }
 
 /* Angka ringkasan beranda untuk semua trip */
@@ -34,9 +34,9 @@ export function useHomeData() {
   const reload = useCallback(async () => {
     try {
       const [items, expenses, wishlist] = await Promise.all([
-        fetchAll<HomeData['items'][number]>('trip_plan_items', 'trip_id, day_date, estimated_cost'),
+        fetchAll<HomeData['items'][number]>('trip_plan_items', 'trip_id, day_date, estimated_cost, wishlist_id, is_done'),
         fetchAll<HomeData['expenses'][number]>('trip_expenses', 'trip_id, amount, spent_at'),
-        fetchAll<HomeData['wishlist'][number]>('trip_wishlist', 'id'),
+        fetchAll<HomeData['wishlist'][number]>('trip_wishlist', 'id, is_visited'),
       ])
       setData({ items, expenses, wishlist })
       setError('')

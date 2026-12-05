@@ -9,7 +9,17 @@ import RupiahInput from './RupiahInput'
 import Sheet from './Sheet'
 
 /* Tambah atau edit wishlist */
-export default function WishlistForm({ item, onClose, onSaved }: { item?: WishlistItem; onClose: () => void; onSaved: () => void }) {
+export default function WishlistForm({
+  item,
+  visitedByPlan,
+  onClose,
+  onSaved,
+}: {
+  item?: WishlistItem
+  visitedByPlan?: boolean // sudah "dikunjungi" lewat rencana yang selesai
+  onClose: () => void
+  onSaved: () => void
+}) {
   const [form, setForm] = useState<WishlistInput>(() => ({
     name: item?.name ?? '',
     city: item?.city ?? '',
@@ -17,6 +27,7 @@ export default function WishlistForm({ item, onClose, onSaved }: { item?: Wishli
     estimated_cost: item?.estimated_cost ?? 0,
     maps_url: item?.maps_url ?? null,
     notes: item?.notes ?? '',
+    is_visited: item?.is_visited ?? false,
   }))
   const [busy, setBusy] = useState(false)
   const [asking, setAsking] = useState(false)
@@ -81,6 +92,13 @@ export default function WishlistForm({ item, onClose, onSaved }: { item?: Wishli
             <span className="field-label">Catatan</span>
             <textarea className="input" rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="wishlist-notes" />
           </label>
+          <div>
+            <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+              <input type="checkbox" className="size-6 shrink-0 accent-success" checked={form.is_visited} onChange={(e) => set('is_visited', e.target.checked)} data-testid="wishlist-visited-toggle" />
+              Sudah pernah dikunjungi
+            </label>
+            {visitedByPlan && <p className="text-xs text-muted">Rencana dari tempat ini sudah selesai, jadi tetap terhitung dikunjungi.</p>}
+          </div>
           {item && (
             <button type="button" className="w-full py-2 text-sm font-bold text-danger" disabled={busy} onClick={() => setAsking(true)} data-testid="wishlist-delete">
               Hapus dari wishlist
