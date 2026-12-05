@@ -32,7 +32,7 @@ export default function PlanDays({
 
   // Kepala kartu hari: judul di kiri, "realisasi / estimasi" di kanan
   const head = (title: string, estimate: number, actual: number, isToday = false) => (
-    <div className="flex items-center justify-between gap-3 bg-peach px-4 py-3 text-accent-ink">
+    <div className="card-row flex items-center justify-between gap-3 bg-peach text-accent-ink">
       <h2 className="flex flex-wrap items-center gap-2 text-[15px] font-extrabold">
         {title}
         {isToday && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white">Hari ini</span>}
@@ -62,7 +62,7 @@ export default function PlanDays({
   }
 
   const row = (item: PlanItem, showDate = false) => (
-    <li key={item.id} className="flex items-center gap-3 px-4 py-3" data-testid="plan-item">
+    <li key={item.id} className="card-row flex items-center gap-3" data-testid="plan-item">
       <TypeIcon type={item.type} />
       <div className="min-w-0 flex-1">
         <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setEditing({ day: item.day_date, item })} data-testid="plan-edit">

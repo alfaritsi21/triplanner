@@ -34,7 +34,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="mx-auto max-w-sm p-6">
+    <main className="mx-auto max-w-sm px-page py-6">
       <div className="mb-6 flex items-center gap-3">
         <Logo />
         <h1 className="text-2xl font-extrabold">Triplanner</h1>

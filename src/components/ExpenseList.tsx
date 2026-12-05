@@ -43,7 +43,7 @@ export default function ExpenseList({
         .reverse()
         .map((day) => (
           <section key={day} className="card overflow-hidden p-0">
-            <div className="flex items-center justify-between gap-3 bg-peach px-4 py-3 text-accent-ink">
+            <div className="card-row flex items-center justify-between gap-3 bg-peach text-accent-ink">
               <h2 className="text-[15px] font-extrabold">
                 {formatWeekday(day)}
                 {(day < trip.start_date || day > trip.end_date) && <span className="ml-2 text-xs font-semibold">Di luar tanggal trip</span>}
@@ -57,7 +57,7 @@ export default function ExpenseList({
                   const item = items.find((i) => i.id === e.plan_item_id)
                   return (
                     <li key={e.id}>
-                      <button type="button" className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left" onClick={() => onEdit(e)} data-testid="expense-item">
+                      <button type="button" className="flex w-full items-center justify-between gap-3 card-row text-left" onClick={() => onEdit(e)} data-testid="expense-item">
                         <span className="min-w-0">
                           <span className="block text-sm font-bold">{e.category}</span>
                           <span className="block text-xs break-words text-muted">

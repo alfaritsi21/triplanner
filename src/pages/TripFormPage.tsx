@@ -89,7 +89,7 @@ function TripForm({ trip }: { trip?: Trip }) {
         <span className="field-label">Tujuan</span>
         <input className="input" value={form.destination} onChange={(e) => set('destination', e.target.value)} data-testid="trip-destination" />
       </label>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-3">
         <label className="block">
           <span className="field-label">Mulai</span>
           <input className="input" type="date" required value={form.start_date} onChange={(e) => set('start_date', e.target.value)} data-testid="trip-start" />

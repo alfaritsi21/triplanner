@@ -48,7 +48,7 @@ export default function BudgetSummary({ budget, estimate, spent, days }: { budge
         </div>
       )}
 
-      <dl className="mt-3.5 flex flex-wrap justify-between gap-x-3 gap-y-2 rounded-2xl bg-black/15 p-3">
+      <dl className="mt-3.5 flex flex-wrap justify-between gap-x-2 gap-y-2 rounded-2xl bg-black/15 px-3.5 py-3">
         {stat('Budget', budget, 'trip-budget')}
         {stat('Estimasi', estimate, 'summary-estimate')}
         {stat('Realisasi', spent, 'summary-spent')}

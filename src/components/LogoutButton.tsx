@@ -17,7 +17,7 @@ export default function LogoutButton() {
         <Icon name="logout" />
       </button>
       {error && (
-        <p role="alert" className="card fixed inset-x-4 top-4 z-10 text-sm text-danger" data-testid="logout-error">
+        <p role="alert" className="card fixed inset-x-page top-4 z-10 text-sm text-danger" data-testid="logout-error">
           {error}
         </p>
       )}

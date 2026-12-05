@@ -92,7 +92,7 @@ export default function PlanItemForm({
           <span className="field-label">Estimasi biaya (Rp)</span>
           <RupiahInput value={form.estimated_cost} onChange={(v) => set('estimated_cost', v)} data-testid="plan-cost" />
         </label>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-3">
           <label className="block">
             <span className="field-label">Tanggal</span>
             <input className="input" type="date" required value={form.day_date} onChange={(e) => set('day_date', e.target.value)} data-testid="plan-date" />

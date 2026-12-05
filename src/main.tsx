@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')!).render(
     {isConfigured ? (
       <App />
     ) : (
-      <p className="p-4">
+      <p className="p-page">
         Konfigurasi belum lengkap: isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di file .env, lalu jalankan ulang.
       </p>
     )}

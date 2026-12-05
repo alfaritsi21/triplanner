@@ -21,7 +21,7 @@ export default function Chips<T extends string>({
         {options.map((option) => (
           <label
             key={option}
-            className="flex min-h-11 cursor-pointer items-center justify-center rounded-ctl border border-chip-line bg-white px-1 text-center text-[13px] font-semibold text-ink-soft shadow-chip has-checked:border-[1.5px] has-checked:border-accent has-checked:bg-peach has-checked:font-bold has-checked:text-accent-ink has-checked:shadow-chip-on has-focus-visible:outline-2"
+            className="flex min-h-11 items-center justify-center rounded-ctl border border-chip-line bg-white px-1 text-center text-[13px] font-semibold text-ink-soft shadow-chip has-checked:border-[1.5px] has-checked:border-accent has-checked:bg-peach has-checked:font-bold has-checked:text-accent-ink has-checked:shadow-chip-on has-focus-visible:outline-2"
           >
             <input type="radio" name={testId} className="sr-only" checked={value === option} onChange={() => onChange(option)} />
             {label(option)}

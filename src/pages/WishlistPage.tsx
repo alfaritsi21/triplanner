@@ -62,7 +62,7 @@ export default function WishlistPage() {
         </p>
       )}
       {moved && (
-        <p role="status" className="rounded-tile bg-mint-tile p-3.5 text-sm font-semibold text-mint-ink shadow-mint" data-testid="move-done">
+        <p role="status" className="rounded-tile bg-mint-tile p-card text-sm font-semibold text-mint-ink shadow-mint" data-testid="move-done">
           "{moved.name}" masuk rencana {formatDate(moved.day)} di{' '}
           <Link to={`/trips/${moved.trip.id}`} className="underline">
             {moved.trip.name}

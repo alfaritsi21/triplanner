@@ -5,11 +5,11 @@ import { useSession } from '../auth/AuthProvider'
 export default function Layout() {
   const session = useSession()
 
-  if (session === undefined) return <p className="p-4">Memuat…</p>
+  if (session === undefined) return <p className="p-page">Memuat…</p>
   if (session === null) return <Navigate to="/login" replace />
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-6">
+    <main className="mx-auto max-w-2xl px-page pb-6">
       <Outlet />
     </main>
   )

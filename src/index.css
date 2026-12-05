@@ -42,6 +42,14 @@
   --color-pink-strong: #831843;
   --color-brand: #be185d;
 
+  /* jarak: samping layar & sheet, dalam kartu/tile/hero, dan baris di dalam kartu */
+  --spacing-page: 20px;
+  --spacing-card: 20px;
+  --spacing-row-x: 18px;
+  --spacing-row-y: 14px;
+
+  --color-badge-line: #f0e4d7;
+
   --radius-ctl: 14px;
   --radius-tile: 18px;
   --radius-card: 20px;
@@ -57,6 +65,7 @@
   --shadow-pink: 0 12px 24px -14px rgb(157 23 77 / 0.45);
   --shadow-cta: 0 16px 32px -10px rgb(190 24 93 / 0.55), 0 4px 10px -4px rgb(220 38 38 / 0.35);
   --shadow-logo: 0 8px 16px -8px rgb(190 24 93 / 0.6);
+  --shadow-inset: inset 0 2px 4px rgb(120 60 30 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.9);
   --shadow-sheet: 0 -18px 40px -12px rgb(42 26 18 / 0.35);
 }
 
@@ -65,16 +74,37 @@
     @apply bg-canvas font-sans text-ink;
     font-variant-numeric: tabular-nums; /* nominal rupiah sejajar */
   }
+
+  /* Semua yang bisa diklik memakai kursor tangan (Tailwind tidak memberikannya pada button) */
+  button,
+  a[href],
+  [role='button'],
+  select,
+  summary,
+  label:has(input:is([type='checkbox'], [type='radio'])),
+  input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='reset'], [type='file']),
+  input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled='true'],
+  label:has(input:disabled) {
+    cursor: not-allowed;
+  }
 }
 
 /* Kelas bersama. Ukuran font input 16px+ supaya iOS tidak auto-zoom. */
 @layer components {
   .input {
-    @apply w-full rounded-ctl border border-field-line bg-field px-3.5 py-3 text-base text-ink placeholder:text-muted disabled:text-muted;
+    @apply w-full rounded-ctl border border-field-line bg-field px-4 py-3 text-base text-ink placeholder:text-muted disabled:text-muted;
+  }
+  /* kolom tanggal/jam sempit: padding dikurangi supaya tahunnya tidak terpotong */
+  .input:is([type='date'], [type='time']) {
+    @apply px-3;
   }
   /* Kartu putih tanpa border, terangkat oleh shadow */
   .card {
-    @apply rounded-card bg-white p-4 shadow-card;
+    @apply rounded-card bg-white p-card shadow-card;
   }
   .btn {
     @apply w-full rounded-full bg-linear-to-r from-[#dc2626] to-brand px-4 py-3.5 text-base font-extrabold text-white shadow-cta disabled:opacity-50;
@@ -101,17 +131,21 @@
   .section-label {
     @apply text-[13px] font-bold tracking-wide text-muted uppercase;
   }
+  /* baris di dalam kartu tanpa padding (daftar trip, rencana, pengeluaran) */
+  .card-row {
+    @apply px-row-x py-row-y;
+  }
   .field-label {
     @apply mb-1 block text-xs font-bold text-muted;
   }
   /* Footer bottom sheet: menempel di bawah sheet selagi isinya di-scroll */
   .sheet-footer {
-    @apply sticky bottom-0 -mx-5 bg-white px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))];
+    @apply sticky bottom-0 -mx-page bg-white px-page pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))];
   }
 
   /* Hero budget: gradien dan shadow mengikuti data-status */
   .hero {
-    @apply rounded-hero p-4.5 text-white;
+    @apply rounded-hero p-card text-white;
     --from: #6b5549;
     --to: #4a3a31;
     --glow: 74 58 49;

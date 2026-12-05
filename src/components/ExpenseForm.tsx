@@ -124,7 +124,7 @@ export default function ExpenseForm({
         </label>
 
         <details className="group" open={Boolean(expense)}>
-          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-[13px] font-bold text-accent-ink [&::-webkit-details-marker]:hidden" data-testid="expense-more">
+          <summary className="flex min-h-10 list-none items-center gap-1.5 text-[13px] font-bold text-accent-ink [&::-webkit-details-marker]:hidden" data-testid="expense-more">
             Atur waktu &amp; tautkan ke rencana
             <Icon name="chevron" size={16} strokeWidth={2.4} className="group-open:rotate-180" />
           </summary>

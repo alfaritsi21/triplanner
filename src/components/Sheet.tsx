@@ -42,7 +42,7 @@ export default function Sheet({ title, subtitle, onClose, children }: { title: s
       onClose={onClose}
       aria-label={title}
       // scroll-pb: input yang difokus tidak bersembunyi di balik footer
-      className="mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-2xl scroll-pb-24 overflow-y-auto rounded-t-sheet bg-white px-5 pt-2.5 text-ink shadow-sheet backdrop:bg-ink/50"
+      className="mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-2xl scroll-pb-24 overflow-y-auto rounded-t-sheet bg-white px-page pt-2.5 text-ink shadow-sheet backdrop:bg-ink/50"
     >
       <div aria-hidden="true" className="mx-auto h-1.25 w-10 rounded-full bg-handle" />
       <div className="mt-2.5 mb-3 flex items-center gap-2.5">

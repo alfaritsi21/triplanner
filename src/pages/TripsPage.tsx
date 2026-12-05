@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { STATUS_LABEL } from '../components/BudgetSummary'
+import DateBadge from '../components/DateBadge'
 import Icon from '../components/Icon'
 import Logo from '../components/Logo'
 import LogoutButton from '../components/LogoutButton'
 import QuickExpense from '../components/QuickExpense'
 import { WARNING_THRESHOLD } from '../config/budget'
-import { formatDayNumber, formatLongDate, formatMonth, formatRange, formatRupiah, formatShort } from '../config/format'
+import { formatLongDate, formatRange, formatRupiah, formatShort } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { Trip } from '../lib/types'
 import { useHomeData } from '../lib/useHomeData'
@@ -44,7 +45,7 @@ export default function TripsPage() {
   const todaySpent = totalSpent(home.data?.expenses.filter((e) => e.trip_id === current?.id && toDateKey(e.spent_at) === today) ?? [])
   const todayPlan = home.data?.items.reduce((sum, i) => (i.trip_id === current?.id && i.day_date === today ? sum + i.estimated_cost : sum), 0) ?? 0
 
-  const row = 'flex items-center gap-3 px-4 py-3.5'
+  const row = 'card-row flex items-center gap-3'
   const list = 'card divide-y divide-line overflow-hidden p-0'
 
   return (
@@ -109,13 +110,13 @@ export default function TripsPage() {
         {home.data && (
           <div className="grid auto-cols-fr grid-flow-col gap-2.5">
             {current && (
-              <div className="min-w-0 rounded-tile bg-mint-tile p-3.5 text-mint-ink shadow-mint" data-testid="tile-today">
+              <div className="min-w-0 rounded-tile bg-mint-tile p-card text-mint-ink shadow-mint" data-testid="tile-today">
                 <p className="text-xs font-bold">Pengeluaran hari ini</p>
-                <p className="mt-1 text-lg font-extrabold text-mint-strong">{formatRupiah(todaySpent)}</p>
+                <p className="mt-1 text-[clamp(14px,4.6vw,18px)] font-extrabold text-mint-strong">{formatRupiah(todaySpent)}</p>
                 <p className="mt-0.5 text-xs">dari rencana {formatShort(todayPlan)}</p>
               </div>
             )}
-            <Link to="/wishlist" className="min-w-0 rounded-tile bg-pink-tile p-3.5 text-pink-ink shadow-pink" data-testid="tile-wishlist">
+            <Link to="/wishlist" className="min-w-0 rounded-tile bg-pink-tile p-card text-pink-ink shadow-pink" data-testid="tile-wishlist">
               <p className="text-xs font-bold">Wishlist</p>
               <p className="mt-1 text-lg font-extrabold text-pink-strong">{home.data.wishlist.length} tempat</p>
               {current?.destination && (
@@ -147,10 +148,7 @@ export default function TripsPage() {
               return (
                 <li key={t.id}>
                   <Link to={`/trips/${t.id}`} className={row} data-testid="trip-item">
-                    <span className={`flex h-13 w-12 shrink-0 flex-col items-center justify-center rounded-ctl ${index % 2 ? 'bg-violet-tile text-violet-ink' : 'bg-sky-tile text-sky-ink'}`}>
-                      <span className="text-[17px] leading-none font-extrabold">{formatDayNumber(t.start_date)}</span>
-                      <span className="text-[11px] font-bold">{formatMonth(t.start_date)}</span>
-                    </span>
+                    <DateBadge date={t.start_date} className={index % 2 ? 'text-violet-ink' : 'text-sky-ink'} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-bold break-words">{t.name}</span>
                       <span className="block text-xs text-muted">
