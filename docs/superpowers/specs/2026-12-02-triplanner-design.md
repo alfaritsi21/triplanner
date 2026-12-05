@@ -60,5 +60,6 @@ Form item/pengeluaran/wishlist berupa bottom sheet (`<dialog>`).
 1. Setup + auth  2. Migration SQL  3. Trip CRUD  4. Plan items  5. Expenses + ringkasan
 6. Wishlist  7. PWA  — lalu README. Ringkasan dan command di akhir tiap tahap.
 
-## Terbuka
-Hosting HTTPS untuk install PWA di HP (belum dipilih).
+## Deploy
+Vercel, dari repo GitHub private `triplanner` (push dan deploy dijalankan pemilik, bukan asisten).
+PWA: precache aset statis saja; update diterapkan otomatis saat tidak ada form/dialog terbuka.
