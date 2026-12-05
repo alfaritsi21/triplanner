@@ -1,24 +1,42 @@
-import { useState } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { PLAN_TYPES } from '../config/categories'
 import { formatDate, formatRupiah } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { PlanItem, Trip } from '../lib/types'
-import { usePlanItems } from '../lib/usePlanItems'
 import { toDateKey, tripDays } from '../utils/date'
 import { sortItems, totalEstimate } from '../utils/plan'
 import PlanItemForm from './PlanItemForm'
 
 /* Rencana dikelompokkan per tanggal trip */
-export default function PlanDays({ trip }: { trip: Trip }) {
-  const { items, setItems, error, reload } = usePlanItems(trip.id)
+export default function PlanDays({
+  trip,
+  items,
+  setItems,
+  spent,
+  reload,
+}: {
+  trip: Trip
+  items: PlanItem[]
+  setItems: Dispatch<SetStateAction<PlanItem[] | undefined>>
+  spent: Record<string, number> // realisasi per tanggal
+  reload: () => void
+}) {
   const [editing, setEditing] = useState<{ day: string; item?: PlanItem }>()
   const [toggleError, setToggleError] = useState('')
-
-  if (!items) return <p className={error ? 'text-sm text-red-700' : ''}>{error || 'Memuat rencana…'}</p>
 
   const days = tripDays(trip.start_date, trip.end_date)
   const outside = items.filter((i) => !days.includes(i.day_date))
   const today = toDateKey()
+  const outsideSpent = Object.entries(spent).reduce((sum, [day, amount]) => (days.includes(day) ? sum : sum + amount), 0)
+
+  const totals = (estimate: number, actual: number) => (
+    <p className="mb-2 text-sm text-slate-600">
+      Estimasi <span data-testid="day-estimate">{formatRupiah(estimate)}</span> · Realisasi{' '}
+      <span className={actual > estimate ? 'font-medium text-amber-700' : ''} data-testid="day-spent">
+        {formatRupiah(actual)}
+      </span>
+    </p>
+  )
 
   // Centang langsung berubah di layar; kalau gagal, muat ulang dari server
   async function toggle(item: PlanItem) {
@@ -65,9 +83,9 @@ export default function PlanDays({ trip }: { trip: Trip }) {
 
   return (
     <div className="space-y-6" data-testid="plan-days">
-      {(error || toggleError) && (
+      {toggleError && (
         <p role="alert" className="text-sm text-red-700">
-          {error || toggleError}
+          {toggleError}
         </p>
       )}
 
@@ -75,15 +93,11 @@ export default function PlanDays({ trip }: { trip: Trip }) {
         const list = sortItems(items.filter((i) => i.day_date === day))
         return (
           <section key={day} data-testid={`day-${day}`}>
-            <div className="mb-2 flex items-baseline justify-between gap-2">
               <h2 className="font-semibold">
                 Hari {index + 1} · {formatDate(day)}
                 {day === today && <span className="ml-2 text-sm text-emerald-700">Hari ini</span>}
               </h2>
-              <span className="text-sm text-slate-600" data-testid="day-estimate">
-                {formatRupiah(totalEstimate(list))}
-              </span>
-            </div>
+            {totals(totalEstimate(list), spent[day] ?? 0)}
             <ul className="space-y-2">{list.map((i) => row(i))}</ul>
             <button type="button" className="mt-2 py-2 text-sm font-medium text-emerald-700" onClick={() => setEditing({ day })} data-testid="plan-add">
               + Tambah rencana
@@ -92,9 +106,10 @@ export default function PlanDays({ trip }: { trip: Trip }) {
         )
       })}
 
-      {outside.length > 0 && (
+      {(outside.length > 0 || outsideSpent > 0) && (
         <section data-testid="day-outside">
-          <h2 className="mb-2 font-semibold">Di luar tanggal trip</h2>
+          <h2 className="font-semibold">Di luar tanggal trip</h2>
+          {totals(totalEstimate(outside), outsideSpent)}
           <ul className="space-y-2">
             {sortItems(outside)
               .sort((a, b) => a.day_date.localeCompare(b.day_date))

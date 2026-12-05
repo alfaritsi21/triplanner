@@ -38,3 +38,15 @@ export type PlanItemInput = Pick<
   PlanItem,
   'day_date' | 'start_time' | 'title' | 'type' | 'category' | 'estimated_cost' | 'maps_url' | 'notes'
 >
+
+export interface Expense {
+  id: string
+  trip_id: string
+  plan_item_id: string | null
+  spent_at: string
+  amount: number
+  currency: string
+  category: Category
+  note: string
+  created_at: string
+}

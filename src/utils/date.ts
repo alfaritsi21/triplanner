@@ -1,4 +1,4 @@
-import { TIME_ZONE } from '../config/time'
+import { TIME_ZONE, TIME_ZONE_OFFSET } from '../config/time'
 
 // Locale en-CA menghasilkan format YYYY-MM-DD
 const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -19,3 +19,12 @@ export function tripDays(start: string, end: string): string[] {
   }
   return days
 }
+
+const clock = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+
+/* Jam (HH:mm) menurut zona waktu app */
+export const toTimeKey = (time: string) => clock.format(new Date(time))
+
+/* timestamptz <-> nilai <input type="datetime-local">, selalu dibaca sebagai zona waktu app (bukan zona perangkat) */
+export const toDateTimeInput = (time: string) => `${toDateKey(time)}T${toTimeKey(time)}`
+export const fromDateTimeInput = (value: string) => new Date(`${value}:00${TIME_ZONE_OFFSET}`).toISOString()

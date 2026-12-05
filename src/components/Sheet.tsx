@@ -1,11 +1,15 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 /* Bottom sheet memakai <dialog> bawaan: fokus terkunci dan Esc/tombol back menutup */
 export default function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
 
-  useEffect(() => {
-    if (!ref.current?.open) ref.current?.showModal()
+  // useLayoutEffect: masih satu rangkaian dengan tap pengguna, syarat keyboard HP mau muncul
+  useLayoutEffect(() => {
+    const dialog = ref.current!
+    if (dialog.open) return
+    dialog.showModal()
+    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
   }, [])
 
   return (

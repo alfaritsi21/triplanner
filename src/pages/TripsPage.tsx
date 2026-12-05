@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import QuickExpense from '../components/QuickExpense'
 import { formatDate, formatRupiah } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { Trip } from '../lib/types'
+import { toDateKey } from '../utils/date'
 
 /* Daftar trip, terbaru di atas */
 export default function TripsPage() {
@@ -20,8 +22,11 @@ export default function TripsPage() {
       })
   }, [])
 
+  const today = toDateKey()
+  const running = trips?.find((t) => t.start_date <= today && today <= t.end_date)
+
   return (
-    <div className="space-y-4">
+    <div className={`space-y-4 ${running ? 'pb-24' : ''}`}>
       <Link to="/trips/new" className="btn block text-center" data-testid="trip-new">
         + Trip baru
       </Link>
@@ -48,6 +53,8 @@ export default function TripsPage() {
           </li>
         ))}
       </ul>
+
+      {running && <QuickExpense trip={running} />}
     </div>
   )
 }

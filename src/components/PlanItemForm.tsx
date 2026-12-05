@@ -80,7 +80,7 @@ export default function PlanItemForm({
       <form onSubmit={save} className="space-y-4" data-testid="plan-form">
         <label className="block">
           <span className="mb-1 block text-sm">Judul</span>
-          <input className="input" required autoFocus={!item} value={form.title} onChange={(e) => set('title', e.target.value)} data-testid="plan-title" />
+          <input className="input" required data-autofocus={!item || undefined} value={form.title} onChange={(e) => set('title', e.target.value)} data-testid="plan-title" />
         </label>
         <Chips legend="Jenis" testId="plan-type" options={Object.keys(PLAN_TYPES) as PlanType[]} label={(t) => PLAN_TYPES[t].label} value={form.type} onChange={setType} />
         <Chips legend="Kategori" testId="plan-category" options={CATEGORIES} value={form.category} onChange={(v) => set('category', v)} />
