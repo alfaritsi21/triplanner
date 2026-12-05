@@ -22,7 +22,7 @@ nama tampilan "Triplanner".
 - Auth Email OTP, `shouldCreateUser: false`. Logout `scope: 'local'` supaya sesi mawallet tidak ikut keluar.
 - RLS semua tabel: `auth.uid() = user_id` untuk select/insert/update/delete.
 - FK gabungan `(trip_id, user_id)` dan `(plan_item_id, trip_id, user_id)` agar baris tidak bisa menunjuk data user lain.
-  `on delete set null (plan_item_id)` butuh Postgres 15+ (versi project BELUM dicek).
+  `on delete set null (plan_item_id)` butuh Postgres 15+ (project: 17.12).
 - Migration dijalankan manual di SQL Editor.
 
 ## Data model
