@@ -61,9 +61,3 @@ export function finishBadge(budget: number, spent: number) {
 
 /* Sisa budget setelah nominal ini disimpan. previous = nominal lama saat mengedit. */
 export const remainingAfter = (remaining: number, amount: number, previous = 0) => remaining + previous - amount
-
-/* Jumlah wishlist yang kotanya disebut di tujuan trip */
-export function countInCity(wishlist: { city: string }[], destination: string) {
-  const target = destination.trim().toLowerCase()
-  return wishlist.filter(({ city }) => city.trim() && target.includes(city.trim().toLowerCase())).length
-}

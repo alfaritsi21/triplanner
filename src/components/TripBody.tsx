@@ -9,14 +9,13 @@ import ExpenseForm from './ExpenseForm'
 import ExpenseList from './ExpenseList'
 import Fab from './Fab'
 import PlanDays from './PlanDays'
-
-const tabs = { rencana: 'Rencana', pengeluaran: 'Pengeluaran' } as const
+import Tabs from './Tabs'
 
 /* Isi detail trip: ringkasan budget, tab rencana/pengeluaran, dan tombol catat cepat */
 export default function TripBody({ trip }: { trip: Trip }) {
   const plan = useTripRows('trip_plan_items', trip.id)
   const expenses = useTripRows('trip_expenses', trip.id)
-  const [tab, setTab] = useState<keyof typeof tabs>('rencana')
+  const [tab, setTab] = useState<'rencana' | 'pengeluaran'>('rencana')
   // undefined = tertutup, {} = pengeluaran baru
   const [form, setForm] = useState<{ expense?: Expense }>()
   const error = plan.error || expenses.error
@@ -35,20 +34,14 @@ export default function TripBody({ trip }: { trip: Trip }) {
       )}
       <BudgetSummary budget={trip.budget_total} estimate={totalEstimate(plan.rows)} spent={spent} days={daysLeft(trip.start_date, trip.end_date, toDateKey())} />
 
-      <div className="flex rounded-full bg-track p-1 shadow-[inset_0_1px_3px_rgb(120_60_30/0.1)]">
-        {(Object.keys(tabs) as (keyof typeof tabs)[]).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={tab === key}
-            onClick={() => setTab(key)}
-            className="h-10 flex-1 rounded-full text-sm font-semibold text-muted-strong aria-pressed:bg-white aria-pressed:font-bold aria-pressed:text-accent aria-pressed:shadow-tab"
-            data-testid={`tab-${key}`}
-          >
-            {tabs[key]}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { key: 'rencana', label: 'Rencana', count: plan.rows.length },
+          { key: 'pengeluaran', label: 'Pengeluaran', count: expenses.rows.length },
+        ]}
+      />
 
       {tab === 'rencana' ? (
         <PlanDays

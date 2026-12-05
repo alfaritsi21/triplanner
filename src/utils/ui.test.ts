@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { formatRange, formatShort } from '../config/format'
-import { budgetHint, countInCity, daysLeft, finishBadge, remainingAfter } from './budget'
+import { daysUntil, toDateKey } from './date'
+import { budgetHint, daysLeft, finishBadge, remainingAfter } from './budget'
 
 test('formatShort dibulatkan ke bawah', () => {
   expect([0, 500, 420_000, 127_500, 999_999, 1_000_000, 2_150_000, -35_000].map(formatShort)).toEqual([
@@ -30,7 +31,7 @@ test('hint per status', () => {
   expect(budgetHint(0, 5000, 0.8, 2)).toBe('Budget belum diisi.')
 })
 
-test('badge selesai, sisa setelah catat, wishlist per kota', () => {
+test('badge selesai dan sisa setelah catat', () => {
   expect(finishBadge(1_000_000, 860_000)).toEqual({ over: false, label: 'Hemat 14%' })
   expect(finishBadge(1_000_000, 1_000_000)).toEqual({ over: false, label: 'Hemat 0%' })
   expect(finishBadge(1_000_000, 1_000_001)).toEqual({ over: true, label: 'Lewat 1%' })
@@ -38,6 +39,12 @@ test('badge selesai, sisa setelah catat, wishlist per kota', () => {
   expect(remainingAfter(255_000, 35_000)).toBe(220_000)
   expect(remainingAfter(255_000, 300_000)).toBe(-45_000)
   expect(remainingAfter(255_000, 50_000, 35_000)).toBe(240_000) // edit 35rb menjadi 50rb
-  expect(countInCity([{ city: 'bandung ' }, { city: 'Bogor' }, { city: '' }], 'Bandung, Lembang')).toBe(1)
-  expect(countInCity([{ city: 'Bandung' }], '')).toBe(0)
+})
+
+test('hari menuju trip, "hari ini" menurut WIB', () => {
+  expect(daysUntil('2026-12-27', '2026-12-05')).toBe(22)
+  expect(daysUntil('2027-01-01', '2026-12-31')).toBe(1)
+  // 4 Des 17.30 UTC sudah 5 Des di WIB
+  expect(daysUntil('2026-12-06', toDateKey('2026-12-04T17:30:00Z'))).toBe(1)
+  expect(daysUntil('2026-12-06', toDateKey('2026-12-04T16:30:00Z'))).toBe(2)
 })

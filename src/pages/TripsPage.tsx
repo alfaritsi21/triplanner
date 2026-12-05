@@ -5,13 +5,14 @@ import DateBadge from '../components/DateBadge'
 import Icon from '../components/Icon'
 import Logo from '../components/Logo'
 import LogoutButton from '../components/LogoutButton'
+import NextTrip from '../components/NextTrip'
 import QuickExpense from '../components/QuickExpense'
 import { WARNING_THRESHOLD } from '../config/budget'
 import { formatLongDate, formatRange, formatRupiah, formatShort } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { Trip } from '../lib/types'
 import { useHomeData } from '../lib/useHomeData'
-import { budgetSummary, countInCity, finishBadge, totalSpent } from '../utils/budget'
+import { budgetSummary, finishBadge, totalSpent } from '../utils/budget'
 import { toDateKey, tripDays } from '../utils/date'
 
 /* Beranda: trip berjalan, ringkasan hari ini, trip akan datang, dan trip selesai */
@@ -36,6 +37,10 @@ export default function TripsPage() {
   const upcoming = trips?.filter((t) => t.start_date > today).reverse() ?? [] // terdekat dulu
   const finished = trips?.filter((t) => t.end_date < today) ?? []
   const current = running[0]
+  // tanpa trip berjalan, trip terdekat jadi kartu tersendiri dan tidak diulang di daftar
+  const next = current ? undefined : upcoming[0]
+  const later = next ? upcoming.slice(1) : upcoming
+  const wishes = home.data?.wishlist.length ?? 0
 
   // undefined selama ringkasan belum termuat, supaya tidak tampil angka 0 yang menyesatkan
   const spentOf = (id: string) => home.data && totalSpent(home.data.expenses.filter((e) => e.trip_id === id))
@@ -45,7 +50,7 @@ export default function TripsPage() {
   const todaySpent = totalSpent(home.data?.expenses.filter((e) => e.trip_id === current?.id && toDateKey(e.spent_at) === today) ?? [])
   const todayPlan = home.data?.items.reduce((sum, i) => (i.trip_id === current?.id && i.day_date === today ? sum + i.estimated_cost : sum), 0) ?? 0
 
-  const row = 'card-row flex items-center gap-3'
+  const row = 'card-row flex items-center gap-3 hover:bg-field'
   const list = 'card divide-y divide-line overflow-hidden p-0'
 
   return (
@@ -56,8 +61,13 @@ export default function TripsPage() {
           <h1 className="text-xl font-extrabold">Triplanner</h1>
           <p className="text-[13px] text-muted">{formatLongDate(today)}</p>
         </div>
-        <Link to="/wishlist" className="icon-btn text-brand" aria-label="Wishlist" data-testid="nav-wishlist">
+        <Link to="/wishlist" className="icon-btn relative text-brand" aria-label={wishes ? `Wishlist, ${wishes} tempat` : 'Wishlist'} data-testid="nav-wishlist">
           <Icon name="heart" />
+          {wishes > 0 && (
+            <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white" data-testid="wishlist-count">
+              {wishes > 99 ? '99+' : wishes}
+            </span>
+          )}
         </Link>
         <LogoutButton />
       </header>
@@ -107,40 +117,37 @@ export default function TripsPage() {
           )
         })}
 
-        {home.data && (
-          <div className="grid auto-cols-fr grid-flow-col gap-2.5">
-            {current && (
-              <div className="min-w-0 rounded-tile bg-mint-tile p-card text-mint-ink shadow-mint" data-testid="tile-today">
-                <p className="text-xs font-bold">Pengeluaran hari ini</p>
-                <p className="mt-1 text-[clamp(14px,4.6vw,18px)] font-extrabold text-mint-strong">{formatRupiah(todaySpent)}</p>
-                <p className="mt-0.5 text-xs">dari rencana {formatShort(todayPlan)}</p>
-              </div>
-            )}
-            <Link to="/wishlist" className="min-w-0 rounded-tile bg-pink-tile p-card text-pink-ink shadow-pink" data-testid="tile-wishlist">
-              <p className="text-xs font-bold">Wishlist</p>
-              <p className="mt-1 text-lg font-extrabold text-pink-strong">{home.data.wishlist.length} tempat</p>
-              {current?.destination && (
-                <p className="mt-0.5 truncate text-xs">
-                  {countInCity(home.data.wishlist, current.destination)} di {current.destination}
-                </p>
-              )}
-            </Link>
+        {current && home.data && (
+          <div className="rounded-tile bg-mint-tile p-card text-mint-ink shadow-mint" data-testid="tile-today">
+            <p className="text-xs font-bold">Pengeluaran hari ini</p>
+            <p className="mt-1 text-lg font-extrabold text-mint-strong">{formatRupiah(todaySpent)}</p>
+            <p className="mt-0.5 text-xs">dari rencana {formatShort(todayPlan)}</p>
           </div>
         )}
 
-        {trips && (
+        {next && <NextTrip trip={next} today={today} estimate={itemsOf(next.id)?.reduce((sum, i) => sum + i.estimated_cost, 0)} />}
+
+        {trips && trips.length > 0 && (
           <div className="flex items-center justify-between gap-3 pt-1">
-            <h2 className="section-label">{upcoming.length > 0 && 'Akan datang'}</h2>
+            <h2 className="section-label">{later.length > 0 && 'Akan datang'}</h2>
             <Link to="/trips/new" className="btn-pill" data-testid="trip-new">
               + Trip baru
             </Link>
           </div>
         )}
-        {trips?.length === 0 && <p className="text-muted">Belum ada trip.</p>}
+        {trips?.length === 0 && (
+          <div className="card mt-8 space-y-4 text-center">
+            <p className="text-lg font-extrabold">Belum ada trip.</p>
+            <p className="text-sm text-muted">Mulai dengan nama, tanggal, dan budget.</p>
+            <Link to="/trips/new" className="btn block" data-testid="trip-new">
+              + Trip baru
+            </Link>
+          </div>
+        )}
 
-        {upcoming.length > 0 && (
+        {later.length > 0 && (
           <ul className={list}>
-            {upcoming.map((t, index) => {
+            {later.map((t, index) => {
               const items = itemsOf(t.id)
               const estimate = items?.reduce((sum, i) => sum + i.estimated_cost, 0)
               const over = estimate !== undefined && t.budget_total > 0 && estimate > t.budget_total

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import CheckBox from '../components/CheckBox'
+import MapsPin from '../components/MapsPin'
 import MoveToPlan from '../components/MoveToPlan'
 import PageHeader from '../components/PageHeader'
 import TypeIcon from '../components/TypeIcon'
@@ -75,36 +76,31 @@ export default function WishlistPage() {
 
       <ul className="space-y-2.5" data-testid="wishlist-list">
         {items?.map((item) => (
-          <li key={item.id} className="card flex items-start gap-3" data-testid="wishlist-item">
+          <li key={item.id} className="card relative flex items-start gap-3 hover:bg-field" data-testid="wishlist-item">
+            <button type="button" className="row-button" aria-label={`Edit ${item.name}`} onClick={() => setForm({ item })} data-testid="wishlist-edit" />
             <TypeIcon type={item.type} />
             <div className="min-w-0 flex-1">
-              <button type="button" className="block w-full text-left" onClick={() => setForm({ item })} data-testid="wishlist-edit">
-                <span className={`block text-sm font-bold break-words ${item.is_visited ? 'text-muted line-through' : ''}`}>{item.name}</span>
-                <span className="block text-xs text-muted">
+              <p className={`text-sm font-bold break-words ${item.is_visited ? 'text-muted line-through' : ''}`}>{item.name}</p>
+              <div className="flex items-center text-xs text-muted">
+                {item.maps_url && <MapsPin url={item.maps_url} name={item.name} testId="wishlist-map" />}
+                <span className="min-w-0">
                   {[item.city, PLAN_TYPES[item.type].label, item.estimated_cost > 0 && formatRupiah(item.estimated_cost)].filter(Boolean).join(' · ')}
                 </span>
-                {item.notes && <span className="mt-0.5 block text-xs break-words whitespace-pre-wrap text-muted">{item.notes}</span>}
-              </button>
-              <div className="mt-2 flex flex-wrap items-center gap-3">
-                {trips && trips.length > 0 && (
-                  <button
-                    type="button"
-                    className="btn-pill"
-                    onClick={() => {
-                      setMoved(undefined)
-                      setMoving(item)
-                    }}
-                    data-testid="wishlist-move"
-                  >
-                    Pindahkan ke rencana
-                  </button>
-                )}
-                {item.maps_url && (
-                  <a href={item.maps_url} target="_blank" rel="noopener noreferrer" className="py-2 text-xs font-bold text-accent underline">
-                    Buka Maps
-                  </a>
-                )}
               </div>
+              {item.notes && <p className="mt-0.5 text-xs break-words whitespace-pre-wrap text-muted">{item.notes}</p>}
+              {trips && trips.length > 0 && (
+                <button
+                  type="button"
+                  className="btn-pill relative z-10 mt-3.5" // jarak ini menjaga tengah kartu tetap membuka edit
+                  onClick={() => {
+                    setMoved(undefined)
+                    setMoving(item)
+                  }}
+                  data-testid="wishlist-move"
+                >
+                  Pindahkan ke rencana
+                </button>
+              )}
             </div>
             <CheckBox checked={item.is_visited} onChange={() => toggle(item)} aria-label={`Sudah dikunjungi: ${item.name}`} data-testid="wishlist-visited" />
           </li>

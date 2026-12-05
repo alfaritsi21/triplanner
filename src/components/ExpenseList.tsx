@@ -57,7 +57,7 @@ export default function ExpenseList({
                   const item = items.find((i) => i.id === e.plan_item_id)
                   return (
                     <li key={e.id}>
-                      <button type="button" className="flex w-full items-center justify-between gap-3 card-row text-left" onClick={() => onEdit(e)} data-testid="expense-item">
+                      <button type="button" className="flex w-full items-center justify-between gap-3 card-row text-left hover:bg-field" onClick={() => onEdit(e)} data-testid="expense-item">
                         <span className="min-w-0">
                           <span className="block text-sm font-bold">{e.category}</span>
                           <span className="block text-xs break-words text-muted">

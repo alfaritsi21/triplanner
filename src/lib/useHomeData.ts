@@ -23,7 +23,7 @@ async function fetchAll<T>(table: string, columns: string): Promise<T[]> {
 type HomeData = {
   items: Pick<PlanItem, 'trip_id' | 'day_date' | 'estimated_cost'>[]
   expenses: Pick<Expense, 'trip_id' | 'amount' | 'spent_at'>[]
-  wishlist: Pick<WishlistItem, 'city'>[]
+  wishlist: Pick<WishlistItem, 'id'>[]
 }
 
 /* Angka ringkasan beranda untuk semua trip */
@@ -36,7 +36,7 @@ export function useHomeData() {
       const [items, expenses, wishlist] = await Promise.all([
         fetchAll<HomeData['items'][number]>('trip_plan_items', 'trip_id, day_date, estimated_cost'),
         fetchAll<HomeData['expenses'][number]>('trip_expenses', 'trip_id, amount, spent_at'),
-        fetchAll<HomeData['wishlist'][number]>('trip_wishlist', 'city'),
+        fetchAll<HomeData['wishlist'][number]>('trip_wishlist', 'id'),
       ])
       setData({ items, expenses, wishlist })
       setError('')

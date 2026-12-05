@@ -28,3 +28,6 @@ export const toTimeKey = (time: string) => clock.format(new Date(time))
 /* timestamptz <-> nilai <input type="datetime-local">, selalu dibaca sebagai zona waktu app (bukan zona perangkat) */
 export const toDateTimeInput = (time: string) => `${toDateKey(time)}T${toTimeKey(time)}`
 export const fromDateTimeInput = (value: string) => new Date(`${value}:00${TIME_ZONE_OFFSET}`).toISOString()
+
+/* Selisih hari kalender antara dua tanggal YYYY-MM-DD ("X hari lagi") */
+export const daysUntil = (date: string, today: string) => Math.round((Date.parse(date) - Date.parse(today)) / 86_400_000)
