@@ -50,6 +50,8 @@ Form item/pengeluaran/wishlist berupa bottom sheet (`<dialog>`).
 - `spent_at` timestamptz (UTC). Per hari dan "hari ini" dihitung memakai tanggal Asia/Jakarta (`src/config/time.ts`).
   Pengeluaran/rencana di luar tanggal trip tetap dihitung, dikelompokkan "Di luar tanggal trip".
 - Daftar pengeluaran bisa diedit dan dihapus.
+- Dilarang memakai window.confirm/alert/prompt. Konfirmasi hapus pakai `ConfirmDialog` (termasuk wishlist).
+- Tombol utama bottom sheet ada di `.sheet-footer` (selalu terlihat di atas keyboard).
 - Urutan rencana: jam, lalu urutan input.
 - Wishlist → rencana: pilih trip + tanggal, disalin; item wishlist tetap ada.
 - Hitungan budget berupa pure function di `src/utils`. `data-testid` di elemen penting.

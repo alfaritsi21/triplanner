@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import type { PlanItem, PlanItemInput } from '../lib/types'
 import { parseMapsUrl } from '../utils/url'
 import Chips from './Chips'
+import ConfirmDialog from './ConfirmDialog'
 import RupiahInput from './RupiahInput'
 import Sheet from './Sheet'
 
@@ -32,6 +33,7 @@ export default function PlanItemForm({
     notes: item?.notes ?? '',
   }))
   const [busy, setBusy] = useState(false)
+  const [asking, setAsking] = useState(false)
   const [error, setError] = useState('')
 
   const set = <K extends keyof PlanItemInput>(key: K, value: PlanItemInput[K]) => setForm((f) => ({ ...f, [key]: value }))
@@ -65,7 +67,8 @@ export default function PlanItemForm({
   }
 
   async function remove() {
-    if (!item || !confirm(`Hapus "${item.title}" dari rencana? Pengeluaran yang tertaut tetap disimpan.`)) return
+    if (!item) return
+    setAsking(false)
     setBusy(true)
     const { error } = await supabase.from('trip_plan_items').delete().eq('id', item.id)
     if (error) {
@@ -76,6 +79,7 @@ export default function PlanItemForm({
   }
 
   return (
+    <>
     <Sheet title={item ? 'Edit rencana' : 'Tambah rencana'} onClose={onClose}>
       <form onSubmit={save} className="space-y-4" data-testid="plan-form">
         <label className="block">
@@ -107,21 +111,32 @@ export default function PlanItemForm({
           <textarea className="input" rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="plan-notes" />
         </label>
 
-        {error && (
-          <p role="alert" className="text-sm text-red-700" data-testid="plan-error">
-            {error}
-          </p>
-        )}
-
-        <button className="btn" disabled={busy} data-testid="plan-save">
-          Simpan
-        </button>
         {item && (
-          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={remove} data-testid="plan-delete">
+          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="plan-delete">
             Hapus item
           </button>
         )}
+
+        <div className="sheet-footer space-y-2">
+          {error && (
+            <p role="alert" className="text-sm text-red-700" data-testid="plan-error">
+              {error}
+            </p>
+          )}
+          <button className="btn" disabled={busy} data-testid="plan-save">
+            Simpan
+          </button>
+        </div>
       </form>
     </Sheet>
+    {asking && item && (
+      <ConfirmDialog
+        title="Hapus item rencana?"
+        message={`"${item.title}" dihapus dari rencana. Pengeluaran yang tertaut tetap disimpan.`}
+        onConfirm={remove}
+        onCancel={() => setAsking(false)}
+      />
+    )}
+    </>
   )
 }

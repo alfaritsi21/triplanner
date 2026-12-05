@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import ConfirmDialog from '../components/ConfirmDialog'
 import RupiahInput from '../components/RupiahInput'
 import { supabase } from '../lib/supabase'
 import type { Trip, TripInput } from '../lib/types'
@@ -37,6 +38,7 @@ function TripForm({ trip }: { trip?: Trip }) {
       : kosong,
   )
   const [busy, setBusy] = useState(false)
+  const [asking, setAsking] = useState(false)
   const [error, setError] = useState('')
 
   const set = <K extends keyof TripInput>(key: K, value: TripInput[K]) => setForm((f) => ({ ...f, [key]: value }))
@@ -61,7 +63,7 @@ function TripForm({ trip }: { trip?: Trip }) {
 
   async function remove() {
     if (!trip) return
-    if (!confirm(`Hapus trip "${trip.name}"? Semua rencana dan pengeluarannya ikut terhapus.`)) return
+    setAsking(false)
     setBusy(true)
     const { error } = await supabase.from('trip_trips').delete().eq('id', trip.id)
     if (error) {
@@ -72,6 +74,7 @@ function TripForm({ trip }: { trip?: Trip }) {
   }
 
   return (
+    <>
     <form onSubmit={save} className="space-y-4" data-testid="trip-form">
       <h1 className="text-xl font-bold">{trip ? 'Edit trip' : 'Trip baru'}</h1>
 
@@ -115,10 +118,19 @@ function TripForm({ trip }: { trip?: Trip }) {
         Batal
       </button>
       {trip && (
-        <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={remove} data-testid="trip-delete">
+        <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="trip-delete">
           Hapus trip
         </button>
       )}
     </form>
+    {asking && trip && (
+      <ConfirmDialog
+        title="Hapus trip?"
+        message={`"${trip.name}" beserta semua rencana dan pengeluarannya akan dihapus permanen.`}
+        onConfirm={remove}
+        onCancel={() => setAsking(false)}
+      />
+    )}
+    </>
   )
 }

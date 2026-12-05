@@ -6,6 +6,7 @@ import type { Expense, PlanItem } from '../lib/types'
 import { fromDateTimeInput, toDateTimeInput } from '../utils/date'
 import { sortItems } from '../utils/plan'
 import Chips from './Chips'
+import ConfirmDialog from './ConfirmDialog'
 import RupiahInput from './RupiahInput'
 import Sheet from './Sheet'
 
@@ -36,6 +37,7 @@ export default function ExpenseForm({
   const [planItemId, setPlanItemId] = useState(expense?.plan_item_id ?? '')
   const [when, setWhen] = useState(initialWhen)
   const [busy, setBusy] = useState(false)
+  const [asking, setAsking] = useState(false)
   const [error, setError] = useState('')
 
   function link(id: string) {
@@ -70,7 +72,8 @@ export default function ExpenseForm({
   }
 
   async function remove() {
-    if (!expense || !confirm('Hapus pengeluaran ini?')) return
+    if (!expense) return
+    setAsking(false)
     setBusy(true)
     const { error } = await supabase.from('trip_expenses').delete().eq('id', expense.id)
     if (error) {
@@ -81,6 +84,7 @@ export default function ExpenseForm({
   }
 
   return (
+    <>
     <Sheet title={expense ? 'Edit pengeluaran' : 'Catat pengeluaran'} onClose={onClose}>
       <form onSubmit={save} className="space-y-3" data-testid="expense-form">
         <label className="block">
@@ -92,15 +96,6 @@ export default function ExpenseForm({
           <span className="mb-1 block text-sm">Catatan (opsional)</span>
           <input className="input" value={note} onChange={(e) => setNote(e.target.value)} data-testid="expense-note" />
         </label>
-
-        {error && (
-          <p role="alert" className="text-sm text-red-700" data-testid="expense-error">
-            {error}
-          </p>
-        )}
-        <button className="btn" disabled={busy} data-testid="expense-save">
-          Simpan
-        </button>
 
         <details open={Boolean(expense)}>
           <summary className="cursor-pointer py-2 text-sm text-slate-600" data-testid="expense-more">
@@ -128,11 +123,24 @@ export default function ExpenseForm({
         </details>
 
         {expense && (
-          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={remove} data-testid="expense-delete">
+          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="expense-delete">
             Hapus pengeluaran
           </button>
         )}
+
+        <div className="sheet-footer space-y-2">
+          {error && (
+            <p role="alert" className="text-sm text-red-700" data-testid="expense-error">
+              {error}
+            </p>
+          )}
+          <button className="btn" disabled={busy} data-testid="expense-save">
+            Simpan
+          </button>
+        </div>
       </form>
     </Sheet>
+    {asking && <ConfirmDialog title="Hapus pengeluaran?" message="Pengeluaran ini akan dihapus permanen." onConfirm={remove} onCancel={() => setAsking(false)} />}
+    </>
   )
 }
