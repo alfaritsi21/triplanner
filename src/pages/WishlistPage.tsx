@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import CheckBox from '../components/CheckBox'
 import MoveToPlan from '../components/MoveToPlan'
+import PageHeader from '../components/PageHeader'
+import TypeIcon from '../components/TypeIcon'
 import WishlistForm from '../components/WishlistForm'
 import { PLAN_TYPES } from '../config/categories'
 import { formatDate, formatRupiah } from '../config/format'
@@ -47,19 +50,19 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-bold">Wishlist</h1>
+    <div className="space-y-3.5">
+      <PageHeader title="Wishlist" />
       <button type="button" className="btn" onClick={() => setForm({})} data-testid="wishlist-add">
         + Tambah wishlist
       </button>
 
       {(loadError || toggleError) && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {loadError || toggleError}
         </p>
       )}
       {moved && (
-        <p role="status" className="text-sm text-emerald-700" data-testid="move-done">
+        <p role="status" className="rounded-tile bg-mint-tile p-3.5 text-sm font-semibold text-mint-ink shadow-mint" data-testid="move-done">
           "{moved.name}" masuk rencana {formatDate(moved.day)} di{' '}
           <Link to={`/trips/${moved.trip.id}`} className="underline">
             {moved.trip.name}
@@ -68,37 +71,25 @@ export default function WishlistPage() {
         </p>
       )}
       {!items && !loadError && <p>Memuat…</p>}
-      {items?.length === 0 && <p className="text-slate-600">Wishlist masih kosong.</p>}
+      {items?.length === 0 && <p className="text-muted">Wishlist masih kosong.</p>}
 
-      <ul className="space-y-2" data-testid="wishlist-list">
+      <ul className="space-y-2.5" data-testid="wishlist-list">
         {items?.map((item) => (
           <li key={item.id} className="card flex items-start gap-3" data-testid="wishlist-item">
-            <input
-              type="checkbox"
-              className="mt-1 size-5 shrink-0 accent-emerald-700"
-              checked={item.is_visited}
-              onChange={() => toggle(item)}
-              aria-label={`Sudah dikunjungi: ${item.name}`}
-              data-testid="wishlist-visited"
-            />
+            <TypeIcon type={item.type} />
             <div className="min-w-0 flex-1">
               <button type="button" className="block w-full text-left" onClick={() => setForm({ item })} data-testid="wishlist-edit">
-                <span className={`block font-medium break-words ${item.is_visited ? 'text-slate-400 line-through' : ''}`}>{item.name}</span>
-                <span className="block text-sm text-slate-600">
+                <span className={`block text-sm font-bold break-words ${item.is_visited ? 'text-muted line-through' : ''}`}>{item.name}</span>
+                <span className="block text-xs text-muted">
                   {[item.city, PLAN_TYPES[item.type].label, item.estimated_cost > 0 && formatRupiah(item.estimated_cost)].filter(Boolean).join(' · ')}
                 </span>
-                {item.notes && <span className="block text-sm break-words whitespace-pre-wrap text-slate-500">{item.notes}</span>}
+                {item.notes && <span className="mt-0.5 block text-xs break-words whitespace-pre-wrap text-muted">{item.notes}</span>}
               </button>
-              <div className="flex flex-wrap gap-x-4">
-                {item.maps_url && (
-                  <a href={item.maps_url} target="_blank" rel="noopener noreferrer" className="py-2 text-sm text-emerald-700 underline">
-                    Buka Maps
-                  </a>
-                )}
+              <div className="mt-2 flex flex-wrap items-center gap-3">
                 {trips && trips.length > 0 && (
                   <button
                     type="button"
-                    className="py-2 text-sm font-medium text-emerald-700"
+                    className="btn-pill"
                     onClick={() => {
                       setMoved(undefined)
                       setMoving(item)
@@ -108,14 +99,18 @@ export default function WishlistPage() {
                     Pindahkan ke rencana
                   </button>
                 )}
+                {item.maps_url && (
+                  <a href={item.maps_url} target="_blank" rel="noopener noreferrer" className="py-2 text-xs font-bold text-accent underline">
+                    Buka Maps
+                  </a>
+                )}
               </div>
             </div>
+            <CheckBox checked={item.is_visited} onChange={() => toggle(item)} aria-label={`Sudah dikunjungi: ${item.name}`} data-testid="wishlist-visited" />
           </li>
         ))}
       </ul>
-      {trips?.length === 0 && Boolean(items?.length) && (
-        <p className="text-sm text-slate-600">Buat trip dulu untuk memindahkan wishlist ke rencana.</p>
-      )}
+      {trips?.length === 0 && Boolean(items?.length) && <p className="text-sm text-muted">Buat trip dulu untuk memindahkan wishlist ke rencana.</p>}
 
       {form && (
         <WishlistForm

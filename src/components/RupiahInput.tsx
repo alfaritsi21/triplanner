@@ -7,11 +7,11 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> &
 }
 
 /* Input nominal: keyboard angka di HP, otomatis diberi titik ribuan */
-export default function RupiahInput({ value, onChange, ...rest }: Props) {
+export default function RupiahInput({ value, onChange, className = 'input', ...rest }: Props) {
   return (
     <input
       {...rest}
-      className="input"
+      className={className}
       inputMode="numeric"
       placeholder="0"
       value={value ? value.toLocaleString('id-ID') : ''}

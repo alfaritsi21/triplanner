@@ -1,14 +1,13 @@
-/* Tombol catat pengeluaran yang selalu terlihat */
-export default function Fab({ onClick }: { onClick: () => void }) {
+import Icon from './Icon'
+
+/* CTA melayang: catat pengeluaran. Halaman yang memakainya perlu padding bawah (class "has-fab"). */
+export default function Fab({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label="Catat pengeluaran"
-      data-testid="expense-fab"
-      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] size-16 rounded-full bg-emerald-700 text-3xl text-white shadow-lg"
-    >
-      +
-    </button>
+    <div className="pointer-events-none fixed inset-x-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] mx-auto max-w-2xl">
+      <button type="button" onClick={onClick} data-testid="expense-fab" className="btn pointer-events-auto flex h-13.5 items-center justify-center gap-2 py-0">
+        <Icon name="plus" strokeWidth={2.5} className="shrink-0" />
+        <span className="truncate">{label}</span>
+      </button>
+    </div>
   )
 }

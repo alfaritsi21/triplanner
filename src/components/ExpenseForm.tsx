@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { CATEGORIES, type Category } from '../config/categories'
-import { formatDate } from '../config/format'
+import { formatDate, formatRupiah, formatWeekday } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { Expense, PlanItem } from '../lib/types'
-import { fromDateTimeInput, toDateTimeInput } from '../utils/date'
+import { remainingAfter } from '../utils/budget'
+import { fromDateTimeInput, toDateKey, toDateTimeInput } from '../utils/date'
 import { sortItems } from '../utils/plan'
 import Chips from './Chips'
 import ConfirmDialog from './ConfirmDialog'
+import Icon from './Icon'
 import RupiahInput from './RupiahInput'
 import Sheet from './Sheet'
 
@@ -19,12 +21,16 @@ const lastCategory = () => CATEGORIES.find((c) => c === localStorage.getItem(LAS
  */
 export default function ExpenseForm({
   tripId,
+  tripName,
+  remaining,
   items,
   expense,
   onClose,
   onSaved,
 }: {
   tripId: string
+  tripName: string
+  remaining?: number // sisa budget sekarang; kosong kalau budget belum diisi / belum termuat
   items: PlanItem[]
   expense?: Expense
   onClose: () => void
@@ -39,6 +45,9 @@ export default function ExpenseForm({
   const [busy, setBusy] = useState(false)
   const [asking, setAsking] = useState(false)
   const [error, setError] = useState('')
+
+  const day = when ? when.slice(0, 10) : toDateKey(expense?.spent_at)
+  const after = remaining === undefined ? undefined : remainingAfter(remaining, amount, expense?.amount)
 
   function link(id: string) {
     setPlanItemId(id)
@@ -85,29 +94,47 @@ export default function ExpenseForm({
 
   return (
     <>
-    <Sheet title={expense ? 'Edit pengeluaran' : 'Catat pengeluaran'} onClose={onClose}>
+    <Sheet title={expense ? 'Edit pengeluaran' : 'Catat pengeluaran'} subtitle={`${tripName} · ${formatWeekday(day)}`} onClose={onClose}>
       <form onSubmit={save} className="space-y-3" data-testid="expense-form">
-        <label className="block">
-          <span className="mb-1 block text-sm">Nominal (Rp)</span>
-          <RupiahInput value={amount} onChange={setAmount} data-autofocus={!expense || undefined} enterKeyHint="done" data-testid="expense-amount" />
-        </label>
+        <div>
+          <label className="block">
+            <span className="field-label">Nominal</span>
+            <span className="flex items-baseline gap-1.5 border-b-2 border-accent pt-1 pb-1.5">
+              <span className="text-[22px] font-extrabold text-muted">Rp</span>
+              <RupiahInput
+                value={amount}
+                onChange={setAmount}
+                className="w-full min-w-0 flex-1 bg-transparent text-[34px] font-extrabold outline-none"
+                data-autofocus={!expense || undefined}
+                enterKeyHint="done"
+                data-testid="expense-amount"
+              />
+            </span>
+          </label>
+          {after !== undefined && (
+            <p className={`mt-2.5 inline-flex gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${after < 0 ? 'bg-pink-tile text-danger' : 'bg-peach text-accent-ink'}`} data-testid="expense-after">
+              Sisa setelah ini <span>{formatRupiah(after)}</span>
+            </p>
+          )}
+        </div>
         <Chips legend="Kategori" testId="expense-category" options={CATEGORIES} value={category} onChange={setCategory} />
         <label className="block">
-          <span className="mb-1 block text-sm">Catatan (opsional)</span>
-          <input className="input" value={note} onChange={(e) => setNote(e.target.value)} data-testid="expense-note" />
+          <span className="sr-only">Catatan</span>
+          <input className="input text-sm" placeholder="Catatan (opsional), mis. es cendol Elizabeth" value={note} onChange={(e) => setNote(e.target.value)} data-testid="expense-note" />
         </label>
 
-        <details open={Boolean(expense)}>
-          <summary className="cursor-pointer py-2 text-sm text-slate-600" data-testid="expense-more">
-            Waktu dan tautan rencana
+        <details className="group" open={Boolean(expense)}>
+          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-[13px] font-bold text-accent-ink [&::-webkit-details-marker]:hidden" data-testid="expense-more">
+            Atur waktu &amp; tautkan ke rencana
+            <Icon name="chevron" size={16} strokeWidth={2.4} className="group-open:rotate-180" />
           </summary>
-          <div className="space-y-3">
+          <div className="space-y-3 pt-1">
             <label className="block">
-              <span className="mb-1 block text-sm">Waktu (WIB){!expense && ', kosongkan untuk sekarang'}</span>
+              <span className="field-label">Waktu (WIB){!expense && ', kosongkan untuk sekarang'}</span>
               <input className="input" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} data-testid="expense-when" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm">Item rencana</span>
+              <span className="field-label">Item rencana</span>
               <select className="input" value={planItemId} onChange={(e) => link(e.target.value)} data-testid="expense-plan-item">
                 <option value="">Tidak ditautkan</option>
                 {sortItems(items)
@@ -123,14 +150,14 @@ export default function ExpenseForm({
         </details>
 
         {expense && (
-          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="expense-delete">
+          <button type="button" className="w-full py-2 text-sm font-bold text-danger" disabled={busy} onClick={() => setAsking(true)} data-testid="expense-delete">
             Hapus pengeluaran
           </button>
         )}
 
         <div className="sheet-footer space-y-2">
           {error && (
-            <p role="alert" className="text-sm text-red-700" data-testid="expense-error">
+            <p role="alert" className="text-sm text-danger" data-testid="expense-error">
               {error}
             </p>
           )}

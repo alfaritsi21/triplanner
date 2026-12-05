@@ -119,4 +119,3 @@ Versi baru dicek saat app dibuka dan saat kembali dari background, lalu **ditera
 Selama ada form atau dialog terbuka, reload ditunda supaya isian tidak hilang (`src/pwa.ts`).
 Halaman login juga berupa form, jadi versi baru baru terpakai setelah login atau setelah app dibuka ulang.
 
-Ikon di `public/` masih sementara.

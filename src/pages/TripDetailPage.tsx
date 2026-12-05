@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router'
+import Icon from '../components/Icon'
+import PageHeader from '../components/PageHeader'
 import TripBody from '../components/TripBody'
-import { formatDate } from '../config/format'
+import { formatRange } from '../config/format'
 import { useTrip } from '../lib/useTrip'
 
 /* Detail trip */
@@ -8,30 +10,25 @@ export default function TripDetailPage() {
   const { tripId } = useParams()
   const { trip, error } = useTrip(tripId)
 
-  if (error)
+  if (error || !trip)
     return (
-      <p role="alert" className="text-sm text-red-700">
-        {error}
-      </p>
+      <>
+        <PageHeader title="Detail trip" />
+        <p role={error ? 'alert' : undefined} className={error ? 'text-sm text-danger' : ''}>
+          {error || 'Memuat…'}
+        </p>
+      </>
     )
-  if (!trip) return <p>Memuat…</p>
 
   return (
-    <article className="space-y-2" data-testid="trip-detail">
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="text-xl font-bold break-words">{trip.name}</h1>
-        <Link to={`/trips/${trip.id}/edit`} className="py-1 text-sm text-emerald-700" data-testid="trip-edit">
-          Edit
+    <article data-testid="trip-detail">
+      <PageHeader title={trip.name} subtitle={[trip.destination, formatRange(trip.start_date, trip.end_date, '')].filter(Boolean).join(' · ')}>
+        <Link to={`/trips/${trip.id}/edit`} className="icon-btn" aria-label="Edit trip" data-testid="trip-edit">
+          <Icon name="edit" />
         </Link>
-      </div>
-      <p className="text-slate-600">
-        {trip.destination && `${trip.destination} · `}
-        {formatDate(trip.start_date)} – {formatDate(trip.end_date)}
-      </p>
-      {trip.notes && <p className="whitespace-pre-wrap text-sm">{trip.notes}</p>}
-      <div className="pt-4">
-        <TripBody key={trip.id} trip={trip} />
-      </div>
+      </PageHeader>
+      {trip.notes && <p className="mb-3.5 text-sm whitespace-pre-wrap text-muted">{trip.notes}</p>}
+      <TripBody key={trip.id} trip={trip} />
     </article>
   )
 }

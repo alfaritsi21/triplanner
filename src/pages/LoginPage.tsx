@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router'
 import { useSession } from '../auth/AuthProvider'
+import Logo from '../components/Logo'
 import { supabase } from '../lib/supabase'
 
 /* Login Email OTP: langkah 1 kirim kode, langkah 2 verifikasi kode */
@@ -34,10 +35,13 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto max-w-sm p-6">
-      <h1 className="mb-6 text-2xl font-bold">Triplanner</h1>
-      <form onSubmit={submit} className="space-y-4" data-testid="login-form">
+      <div className="mb-6 flex items-center gap-3">
+        <Logo />
+        <h1 className="text-2xl font-extrabold">Triplanner</h1>
+      </div>
+      <form onSubmit={submit} className="card space-y-4" data-testid="login-form">
         <label className="block">
-          <span className="mb-1 block text-sm">Email</span>
+          <span className="field-label">Email</span>
           <input
             className="input"
             type="email"
@@ -52,7 +56,7 @@ export default function LoginPage() {
 
         {sent && (
           <label className="block">
-            <span className="mb-1 block text-sm">Kode OTP dari email</span>
+            <span className="field-label">Kode OTP dari email</span>
             {/* Panjang kode tidak dipatok: mengikuti setting project Supabase */}
             <input
               className="input tracking-widest"
@@ -68,7 +72,7 @@ export default function LoginPage() {
         )}
 
         {error && (
-          <p role="alert" className="text-sm text-red-700" data-testid="login-error">
+          <p role="alert" className="text-sm text-danger" data-testid="login-error">
             {error}
           </p>
         )}
@@ -80,7 +84,7 @@ export default function LoginPage() {
         {sent && (
           <button
             type="button"
-            className="w-full py-2 text-sm text-slate-600"
+            className="w-full py-2 text-sm font-bold text-muted"
             onClick={() => {
               setSent(false)
               setCode('')

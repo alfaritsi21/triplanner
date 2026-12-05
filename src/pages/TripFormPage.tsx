@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import ConfirmDialog from '../components/ConfirmDialog'
+import PageHeader from '../components/PageHeader'
 import RupiahInput from '../components/RupiahInput'
 import { supabase } from '../lib/supabase'
 import type { Trip, TripInput } from '../lib/types'
@@ -13,13 +14,15 @@ export default function TripFormPage() {
   const { tripId } = useParams()
   const { trip, error } = useTrip(tripId)
 
-  if (error)
+  if (error || (tripId && !trip))
     return (
-      <p role="alert" className="text-sm text-red-700">
-        {error}
-      </p>
+      <>
+        <PageHeader title="Edit trip" />
+        <p role={error ? 'alert' : undefined} className={error ? 'text-sm text-danger' : ''}>
+          {error || 'Memuat…'}
+        </p>
+      </>
     )
-  if (tripId && !trip) return <p>Memuat…</p>
   return <TripForm key={tripId ?? 'new'} trip={trip} />
 }
 
@@ -75,38 +78,38 @@ function TripForm({ trip }: { trip?: Trip }) {
 
   return (
     <>
-    <form onSubmit={save} className="space-y-4" data-testid="trip-form">
-      <h1 className="text-xl font-bold">{trip ? 'Edit trip' : 'Trip baru'}</h1>
+    <PageHeader title={trip ? 'Edit trip' : 'Trip baru'} back={trip ? `/trips/${trip.id}` : '/'} />
+    <form onSubmit={save} className="card space-y-4" data-testid="trip-form">
 
       <label className="block">
-        <span className="mb-1 block text-sm">Nama trip</span>
+        <span className="field-label">Nama trip</span>
         <input className="input" required value={form.name} onChange={(e) => set('name', e.target.value)} data-testid="trip-name" />
       </label>
       <label className="block">
-        <span className="mb-1 block text-sm">Tujuan</span>
+        <span className="field-label">Tujuan</span>
         <input className="input" value={form.destination} onChange={(e) => set('destination', e.target.value)} data-testid="trip-destination" />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="mb-1 block text-sm">Mulai</span>
+          <span className="field-label">Mulai</span>
           <input className="input" type="date" required value={form.start_date} onChange={(e) => set('start_date', e.target.value)} data-testid="trip-start" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm">Selesai</span>
+          <span className="field-label">Selesai</span>
           <input className="input" type="date" required min={form.start_date} value={form.end_date} onChange={(e) => set('end_date', e.target.value)} data-testid="trip-end" />
         </label>
       </div>
       <label className="block">
-        <span className="mb-1 block text-sm">Total budget (Rp)</span>
+        <span className="field-label">Total budget (Rp)</span>
         <RupiahInput value={form.budget_total} onChange={(v) => set('budget_total', v)} data-testid="trip-budget-input" />
       </label>
       <label className="block">
-        <span className="mb-1 block text-sm">Catatan</span>
+        <span className="field-label">Catatan</span>
         <textarea className="input" rows={3} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="trip-notes" />
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-red-700" data-testid="trip-error">
+        <p role="alert" className="text-sm text-danger" data-testid="trip-error">
           {error}
         </p>
       )}
@@ -114,11 +117,11 @@ function TripForm({ trip }: { trip?: Trip }) {
       <button className="btn" disabled={busy} data-testid="trip-save">
         Simpan
       </button>
-      <button type="button" className="w-full py-2 text-sm text-slate-600" onClick={() => navigate(-1)}>
+      <button type="button" className="btn-neutral" onClick={() => navigate(-1)}>
         Batal
       </button>
       {trip && (
-        <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="trip-delete">
+        <button type="button" className="w-full py-2 text-sm font-bold text-danger" disabled={busy} onClick={() => setAsking(true)} data-testid="trip-delete">
           Hapus trip
         </button>
       )}

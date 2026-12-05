@@ -5,7 +5,7 @@ import ExpenseForm from './ExpenseForm'
 import Fab from './Fab'
 
 /* Catat cepat dari beranda, untuk trip yang sedang berjalan */
-export default function QuickExpense({ trip }: { trip: Trip }) {
+export default function QuickExpense({ trip, remaining, onSaved }: { trip: Trip; remaining?: number; onSaved: () => void }) {
   // gagal memuat item rencana tidak menghalangi pencatatan; hanya daftar tautannya yang kosong
   const { rows } = useTripRows('trip_plan_items', trip.id)
   const [open, setOpen] = useState(false)
@@ -13,10 +13,11 @@ export default function QuickExpense({ trip }: { trip: Trip }) {
 
   return (
     <>
-      <p role="status" className="text-sm text-emerald-700" data-testid="quick-saved">
+      <p role="status" className="text-sm font-semibold text-mint-ink empty:hidden" data-testid="quick-saved">
         {saved && `Pengeluaran tersimpan di "${trip.name}".`}
       </p>
       <Fab
+        label={`Catat · ${trip.name}`}
         onClick={() => {
           setSaved(false)
           setOpen(true)
@@ -25,11 +26,14 @@ export default function QuickExpense({ trip }: { trip: Trip }) {
       {open && (
         <ExpenseForm
           tripId={trip.id}
+          tripName={trip.name}
+          remaining={remaining}
           items={rows ?? []}
           onClose={() => setOpen(false)}
           onSaved={() => {
             setOpen(false)
             setSaved(true)
+            onSaved()
           }}
         />
       )}

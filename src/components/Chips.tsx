@@ -1,4 +1,4 @@
-/* Pilihan satu dari beberapa, berbentuk chip. Di baliknya radio biasa. */
+/* Pilihan satu dari beberapa, berbentuk chip 3 kolom. Di baliknya radio biasa. */
 export default function Chips<T extends string>({
   legend,
   options,
@@ -16,12 +16,12 @@ export default function Chips<T extends string>({
 }) {
   return (
     <fieldset data-testid={testId}>
-      <legend className="mb-1 text-sm">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <legend className="field-label mb-2">{legend}</legend>
+      <div className="grid grid-cols-3 gap-2">
         {options.map((option) => (
           <label
             key={option}
-            className="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-2 text-sm has-checked:border-emerald-700 has-checked:bg-emerald-700 has-checked:text-white has-focus-visible:outline-2"
+            className="flex min-h-11 cursor-pointer items-center justify-center rounded-ctl border border-chip-line bg-white px-1 text-center text-[13px] font-semibold text-ink-soft shadow-chip has-checked:border-[1.5px] has-checked:border-accent has-checked:bg-peach has-checked:font-bold has-checked:text-accent-ink has-checked:shadow-chip-on has-focus-visible:outline-2"
           >
             <input type="radio" name={testId} className="sr-only" checked={value === option} onChange={() => onChange(option)} />
             {label(option)}

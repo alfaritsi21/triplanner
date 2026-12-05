@@ -61,35 +61,35 @@ export default function WishlistForm({ item, onClose, onSaved }: { item?: Wishli
       <Sheet title={item ? 'Edit wishlist' : 'Tambah wishlist'} onClose={onClose}>
         <form onSubmit={save} className="space-y-4" data-testid="wishlist-form">
           <label className="block">
-            <span className="mb-1 block text-sm">Nama tempat / kuliner</span>
+            <span className="field-label">Nama tempat / kuliner</span>
             <input className="input" required data-autofocus={!item || undefined} value={form.name} onChange={(e) => set('name', e.target.value)} data-testid="wishlist-name" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm">Kota</span>
+            <span className="field-label">Kota</span>
             <input className="input" value={form.city} onChange={(e) => set('city', e.target.value)} data-testid="wishlist-city" />
           </label>
           <Chips legend="Jenis" testId="wishlist-type" options={Object.keys(PLAN_TYPES) as PlanType[]} label={(t) => PLAN_TYPES[t].label} value={form.type} onChange={(v) => set('type', v)} />
           <label className="block">
-            <span className="mb-1 block text-sm">Estimasi biaya (Rp)</span>
+            <span className="field-label">Estimasi biaya (Rp)</span>
             <RupiahInput value={form.estimated_cost} onChange={(v) => set('estimated_cost', v)} data-testid="wishlist-cost" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm">Link Maps (opsional)</span>
+            <span className="field-label">Link Maps (opsional)</span>
             <input className="input" inputMode="url" value={form.maps_url ?? ''} onChange={(e) => set('maps_url', e.target.value)} data-testid="wishlist-maps" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm">Catatan</span>
+            <span className="field-label">Catatan</span>
             <textarea className="input" rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="wishlist-notes" />
           </label>
           {item && (
-            <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="wishlist-delete">
+            <button type="button" className="w-full py-2 text-sm font-bold text-danger" disabled={busy} onClick={() => setAsking(true)} data-testid="wishlist-delete">
               Hapus dari wishlist
             </button>
           )}
 
           <div className="sheet-footer space-y-2">
             {error && (
-              <p role="alert" className="text-sm text-red-700" data-testid="wishlist-error">
+              <p role="alert" className="text-sm text-danger" data-testid="wishlist-error">
                 {error}
               </p>
             )}

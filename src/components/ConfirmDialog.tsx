@@ -19,13 +19,13 @@ export default function ConfirmDialog({
   return (
     <Sheet title={title} onClose={onCancel}>
       <div data-testid="confirm-dialog">
-        <p className="mb-3 break-words">{message}</p>
+        <p className="mb-2 break-words text-ink-soft">{message}</p>
         <div className="sheet-footer space-y-2">
-          <button type="button" className="btn bg-red-700" onClick={onConfirm} data-testid="confirm-yes">
+          <button type="button" className="btn-danger" onClick={onConfirm} data-testid="confirm-yes">
             Hapus
           </button>
           {/* Batal paling bawah dan terfokus: tap ganda tidak langsung menghapus */}
-          <button type="button" className="w-full py-3 text-slate-700" onClick={onCancel} data-autofocus data-testid="confirm-no">
+          <button type="button" className="btn-neutral" onClick={onCancel} data-autofocus data-testid="confirm-no">
             Batal
           </button>
         </div>

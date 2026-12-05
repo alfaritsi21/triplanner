@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import Icon from './Icon'
 
 /*
  * Bottom sheet memakai <dialog> bawaan: fokus terkunci dan Esc/tombol back menutup.
  * Isi sheet harus diakhiri elemen .sheet-footer (tombol utama, menempel di bawah).
  */
-export default function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export default function Sheet({ title, subtitle, onClose, children }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
 
   // useLayoutEffect: masih satu rangkaian dengan tap pengguna, syarat keyboard HP mau muncul
@@ -41,12 +42,16 @@ export default function Sheet({ title, onClose, children }: { title: string; onC
       onClose={onClose}
       aria-label={title}
       // scroll-pb: input yang difokus tidak bersembunyi di balik footer
-      className="mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-2xl scroll-pb-28 overflow-y-auto rounded-t-2xl bg-slate-50 px-4 pt-4 text-slate-900 backdrop:bg-black/40"
+      className="mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-2xl scroll-pb-24 overflow-y-auto rounded-t-sheet bg-white px-5 pt-2.5 text-ink shadow-sheet backdrop:bg-ink/50"
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold">{title}</h2>
-        <button type="button" onClick={onClose} className="px-2 py-2 text-sm text-slate-600" data-testid="sheet-close">
-          Tutup
+      <div aria-hidden="true" className="mx-auto h-1.25 w-10 rounded-full bg-handle" />
+      <div className="mt-2.5 mb-3 flex items-center gap-2.5">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-extrabold">{title}</h2>
+          {subtitle && <p className="truncate text-[13px] text-muted">{subtitle}</p>}
+        </div>
+        <button type="button" onClick={onClose} className="flex size-11 shrink-0 items-center justify-center rounded-ctl bg-soft text-muted-strong" aria-label="Tutup" data-testid="sheet-close">
+          <Icon name="close" size={18} strokeWidth={2.4} />
         </button>
       </div>
       {children}

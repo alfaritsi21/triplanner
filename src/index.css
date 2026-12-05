@@ -1,18 +1,140 @@
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
-/* Kelas bersama untuk form dan tombol. Ukuran font 16px+ supaya iOS tidak auto-zoom. */
+/*
+ * TOKEN DESAIN: satu-satunya tempat warna, radius, dan shadow.
+ * Sumber nilai: docs/design/triplanner-design.html
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --color-canvas: #fbf4ec;
+  --color-ink: #2a1a12;
+  --color-ink-soft: #4a3a31;
+  --color-muted: #7a655a;
+  --color-muted-strong: #6b5549;
+  --color-accent: #c2410c;
+  --color-accent-ink: #9a3412;
+  --color-danger: #be123c;
+  --color-success: #15803d;
+  --color-amber: #b45309;
+
+  --color-track: #f3e6d8;
+  --color-line: #f5ece2;
+  --color-field: #fbf7f2;
+  --color-field-line: #efe2d4;
+  --color-chip-line: #f1e6da;
+  --color-soft: #f6ede4;
+  --color-dash: #e2cbb5;
+  --color-check: #e2d2c2;
+  --color-handle: #e6d6c6;
+
+  --color-peach: #fde9d9;
+  --color-sky-tile: #dff2fb;
+  --color-sky-ink: #0369a1;
+  --color-violet-tile: #e8e3fb;
+  --color-violet-ink: #5b21b6;
+  --color-mint-tile: #dcf5e7;
+  --color-mint-ink: #166534;
+  --color-mint-strong: #14532d;
+  --color-pink-tile: #fce4ec;
+  --color-pink-ink: #9d174d;
+  --color-pink-strong: #831843;
+  --color-brand: #be185d;
+
+  --radius-ctl: 14px;
+  --radius-tile: 18px;
+  --radius-card: 20px;
+  --radius-hero: 22px;
+  --radius-sheet: 28px;
+
+  --shadow-card: 0 14px 30px -16px rgb(120 60 30 / 0.35), 0 3px 8px -2px rgb(120 60 30 / 0.08);
+  --shadow-btn: 0 6px 14px -8px rgb(120 60 30 / 0.35);
+  --shadow-chip: 0 4px 10px -6px rgb(120 60 30 / 0.25);
+  --shadow-chip-on: 0 8px 16px -8px rgb(194 65 12 / 0.45);
+  --shadow-tab: 0 6px 14px -6px rgb(194 65 12 / 0.4);
+  --shadow-mint: 0 12px 24px -14px rgb(22 101 52 / 0.45);
+  --shadow-pink: 0 12px 24px -14px rgb(157 23 77 / 0.45);
+  --shadow-cta: 0 16px 32px -10px rgb(190 24 93 / 0.55), 0 4px 10px -4px rgb(220 38 38 / 0.35);
+  --shadow-logo: 0 8px 16px -8px rgb(190 24 93 / 0.6);
+  --shadow-sheet: 0 -18px 40px -12px rgb(42 26 18 / 0.35);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink;
+    font-variant-numeric: tabular-nums; /* nominal rupiah sejajar */
+  }
+}
+
+/* Kelas bersama. Ukuran font input 16px+ supaya iOS tidak auto-zoom. */
 @layer components {
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base;
+    @apply w-full rounded-ctl border border-field-line bg-field px-3.5 py-3 text-base text-ink placeholder:text-muted disabled:text-muted;
+  }
+  /* Kartu putih tanpa border, terangkat oleh shadow */
+  .card {
+    @apply rounded-card bg-white p-4 shadow-card;
+  }
+  .btn {
+    @apply w-full rounded-full bg-linear-to-r from-[#dc2626] to-brand px-4 py-3.5 text-base font-extrabold text-white shadow-cta disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply w-full rounded-full bg-danger px-4 py-3.5 text-base font-extrabold text-white disabled:opacity-50;
+  }
+  .btn-neutral {
+    @apply w-full rounded-full bg-soft px-4 py-3.5 text-base font-bold text-ink-soft disabled:opacity-50;
+  }
+  .btn-pill {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-accent shadow-btn;
+  }
+  .icon-btn {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-ctl bg-white text-ink shadow-btn;
+  }
+  .btn-dashed {
+    @apply min-h-11 w-full rounded-ctl border-[1.5px] border-dashed border-dash text-sm font-bold text-accent-ink;
+  }
+  /* ruang di bawah supaya konten terakhir tidak tertutup CTA melayang */
+  .has-fab {
+    @apply pb-[calc(6.5rem+env(safe-area-inset-bottom))];
+  }
+  .section-label {
+    @apply text-[13px] font-bold tracking-wide text-muted uppercase;
+  }
+  .field-label {
+    @apply mb-1 block text-xs font-bold text-muted;
   }
   /* Footer bottom sheet: menempel di bawah sheet selagi isinya di-scroll */
   .sheet-footer {
-    @apply sticky bottom-0 -mx-4 border-t border-slate-200 bg-slate-50 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))];
+    @apply sticky bottom-0 -mx-5 bg-white px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))];
   }
-  .card {
-    @apply rounded-lg border border-slate-200 bg-white p-4;
+
+  /* Hero budget: gradien dan shadow mengikuti data-status */
+  .hero {
+    @apply rounded-hero p-4.5 text-white;
+    --from: #6b5549;
+    --to: #4a3a31;
+    --glow: 74 58 49;
+    background: linear-gradient(135deg, var(--from), var(--to));
+    box-shadow: 0 22px 40px -16px rgb(var(--glow) / 0.6), 0 6px 12px -6px rgb(var(--glow) / 0.35);
   }
-  .btn {
-    @apply w-full rounded-lg bg-emerald-700 px-4 py-3 font-medium text-white disabled:opacity-50;
+  .hero[data-status='aman'] {
+    --from: #15803d;
+    --to: #0f766e;
+    --glow: 15 118 110;
+  }
+  .hero[data-status='warning'] {
+    --from: #c2410c;
+    --to: #9a3412;
+    --glow: 154 52 18;
+  }
+  .hero[data-status='over'] {
+    --from: #be123c;
+    --to: #9f1239;
+    --glow: 159 18 57;
+  }
+  /* Pil di atas hero: digelapkan (referensi memakai putih transparan, kontrasnya di bawah AA) */
+  .hero-pill {
+    @apply rounded-full bg-black/25 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap;
   }
 }

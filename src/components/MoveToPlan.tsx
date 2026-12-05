@@ -45,7 +45,7 @@ export default function MoveToPlan({
       <form onSubmit={save} className="space-y-4" data-testid="move-form">
         <p className="font-medium break-words">{wish.name}</p>
         <label className="block">
-          <span className="mb-1 block text-sm">Trip</span>
+          <span className="field-label">Trip</span>
           <select
             className="input"
             value={trip.id}
@@ -64,7 +64,7 @@ export default function MoveToPlan({
           </select>
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm">Tanggal</span>
+          <span className="field-label">Tanggal</span>
           <select className="input" value={day} onChange={(e) => setDay(e.target.value)} data-testid="move-day">
             {tripDays(trip.start_date, trip.end_date).map((d, i) => (
               <option key={d} value={d}>
@@ -75,7 +75,7 @@ export default function MoveToPlan({
         </label>
         <div className="sheet-footer space-y-2">
           {error && (
-            <p role="alert" className="text-sm text-red-700" data-testid="move-error">
+            <p role="alert" className="text-sm text-danger" data-testid="move-error">
               {error}
             </p>
           )}

@@ -1,11 +1,12 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
-import { PLAN_TYPES } from '../config/categories'
-import { formatDate, formatRupiah } from '../config/format'
+import { formatDate, formatRupiah, formatShort, formatWeekday } from '../config/format'
 import { supabase } from '../lib/supabase'
 import type { PlanItem, Trip } from '../lib/types'
 import { toDateKey, tripDays } from '../utils/date'
 import { sortItems, totalEstimate } from '../utils/plan'
+import CheckBox from './CheckBox'
 import PlanItemForm from './PlanItemForm'
+import TypeIcon from './TypeIcon'
 
 /* Rencana dikelompokkan per tanggal trip */
 export default function PlanDays({
@@ -29,13 +30,23 @@ export default function PlanDays({
   const today = toDateKey()
   const outsideSpent = Object.entries(spent).reduce((sum, [day, amount]) => (days.includes(day) ? sum : sum + amount), 0)
 
-  const totals = (estimate: number, actual: number) => (
-    <p className="mb-2 text-sm text-slate-600">
-      Estimasi <span data-testid="day-estimate">{formatRupiah(estimate)}</span> · Realisasi{' '}
-      <span className={actual > estimate ? 'font-medium text-amber-700' : ''} data-testid="day-spent">
-        {formatRupiah(actual)}
-      </span>
-    </p>
+  // Kepala kartu hari: judul di kiri, "realisasi / estimasi" di kanan
+  const head = (title: string, estimate: number, actual: number, isToday = false) => (
+    <div className="flex items-center justify-between gap-3 bg-peach px-4 py-3 text-accent-ink">
+      <h2 className="flex flex-wrap items-center gap-2 text-[15px] font-extrabold">
+        {title}
+        {isToday && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white">Hari ini</span>}
+      </h2>
+      <p className="shrink-0 text-xs font-bold">
+        <span className="sr-only">Realisasi </span>
+        <span className={actual > estimate ? 'text-danger' : ''} data-testid="day-spent">
+          {formatShort(actual)}
+        </span>
+        {' / '}
+        <span className="sr-only">estimasi </span>
+        <span data-testid="day-estimate">{formatShort(estimate)}</span>
+      </p>
+    </div>
   )
 
   // Centang langsung berubah di layar; kalau gagal, muat ulang dari server
@@ -51,55 +62,46 @@ export default function PlanDays({
   }
 
   const row = (item: PlanItem, showDate = false) => (
-    <li key={item.id} className="card flex items-start gap-3" data-testid="plan-item">
-      <input
-        type="checkbox"
-        className="mt-1 size-5 shrink-0 accent-emerald-700"
-        checked={item.is_done}
-        onChange={() => toggle(item)}
-        aria-label={`Selesai: ${item.title}`}
-        data-testid="plan-done"
-      />
+    <li key={item.id} className="flex items-center gap-3 px-4 py-3" data-testid="plan-item">
+      <TypeIcon type={item.type} />
       <div className="min-w-0 flex-1">
-        <button type="button" className="block w-full text-left" onClick={() => setEditing({ day: item.day_date, item })} data-testid="plan-edit">
-          <span className={`block font-medium break-words ${item.is_done ? 'text-slate-400 line-through' : ''}`}>
-            {item.start_time && `${item.start_time.slice(0, 5)} · `}
-            {item.title}
+        <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setEditing({ day: item.day_date, item })} data-testid="plan-edit">
+          <span className="min-w-0 flex-1">
+            <span className={`block text-sm font-bold break-words ${item.is_done ? 'text-muted line-through' : ''}`}>{item.title}</span>
+            <span className="block text-xs text-muted">
+              {[showDate && formatDate(item.day_date), item.start_time?.slice(0, 5).replace(':', '.'), item.category].filter(Boolean).join(' · ')}
+            </span>
           </span>
-          <span className="block text-sm text-slate-600">
-            {showDate && `${formatDate(item.day_date)} · `}
-            {PLAN_TYPES[item.type].label} · {formatRupiah(item.estimated_cost)}
-          </span>
-          {item.notes && <span className="block text-sm break-words whitespace-pre-wrap text-slate-500">{item.notes}</span>}
+          <span className={`shrink-0 text-[13px] font-bold ${item.is_done ? 'text-muted' : ''}`}>{formatRupiah(item.estimated_cost)}</span>
         </button>
+        {item.notes && <p className="mt-0.5 text-xs break-words whitespace-pre-wrap text-muted">{item.notes}</p>}
         {item.maps_url && (
-          <a href={item.maps_url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-sm text-emerald-700 underline">
+          <a href={item.maps_url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-xs font-bold text-accent underline">
             Buka Maps
           </a>
         )}
       </div>
+      <CheckBox checked={item.is_done} onChange={() => toggle(item)} aria-label={`Selesai: ${item.title}`} data-testid="plan-done" />
     </li>
   )
 
   return (
-    <div className="space-y-6" data-testid="plan-days">
+    <div className="space-y-3.5" data-testid="plan-days">
       {toggleError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {toggleError}
         </p>
       )}
 
-      {days.map((day, index) => {
+      {days.map((day) => {
         const list = sortItems(items.filter((i) => i.day_date === day))
         return (
-          <section key={day} data-testid={`day-${day}`}>
-              <h2 className="font-semibold">
-                Hari {index + 1} · {formatDate(day)}
-                {day === today && <span className="ml-2 text-sm text-emerald-700">Hari ini</span>}
-              </h2>
-            {totals(totalEstimate(list), spent[day] ?? 0)}
-            <ul className="space-y-2">{list.map((i) => row(i))}</ul>
-            <button type="button" className="mt-2 py-2 text-sm font-medium text-emerald-700" onClick={() => setEditing({ day })} data-testid="plan-add">
+          <section key={day} className="space-y-2.5" data-testid={`day-${day}`}>
+            <div className="card overflow-hidden p-0">
+              {head(formatWeekday(day), totalEstimate(list), spent[day] ?? 0, day === today)}
+              {list.length > 0 && <ul className="divide-y divide-line">{list.map((i) => row(i))}</ul>}
+            </div>
+            <button type="button" className="btn-dashed" onClick={() => setEditing({ day })} data-testid="plan-add">
               + Tambah rencana
             </button>
           </section>
@@ -107,10 +109,9 @@ export default function PlanDays({
       })}
 
       {(outside.length > 0 || outsideSpent > 0) && (
-        <section data-testid="day-outside">
-          <h2 className="font-semibold">Di luar tanggal trip</h2>
-          {totals(totalEstimate(outside), outsideSpent)}
-          <ul className="space-y-2">
+        <section className="card overflow-hidden p-0" data-testid="day-outside">
+          {head('Di luar tanggal trip', totalEstimate(outside), outsideSpent)}
+          <ul className="divide-y divide-line">
             {sortItems(outside)
               .sort((a, b) => a.day_date.localeCompare(b.day_date))
               .map((i) => row(i, true))}

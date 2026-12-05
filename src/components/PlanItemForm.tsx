@@ -83,43 +83,43 @@ export default function PlanItemForm({
     <Sheet title={item ? 'Edit rencana' : 'Tambah rencana'} onClose={onClose}>
       <form onSubmit={save} className="space-y-4" data-testid="plan-form">
         <label className="block">
-          <span className="mb-1 block text-sm">Judul</span>
+          <span className="field-label">Judul</span>
           <input className="input" required data-autofocus={!item || undefined} value={form.title} onChange={(e) => set('title', e.target.value)} data-testid="plan-title" />
         </label>
         <Chips legend="Jenis" testId="plan-type" options={Object.keys(PLAN_TYPES) as PlanType[]} label={(t) => PLAN_TYPES[t].label} value={form.type} onChange={setType} />
         <Chips legend="Kategori" testId="plan-category" options={CATEGORIES} value={form.category} onChange={(v) => set('category', v)} />
         <label className="block">
-          <span className="mb-1 block text-sm">Estimasi biaya (Rp)</span>
+          <span className="field-label">Estimasi biaya (Rp)</span>
           <RupiahInput value={form.estimated_cost} onChange={(v) => set('estimated_cost', v)} data-testid="plan-cost" />
         </label>
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="mb-1 block text-sm">Tanggal</span>
+            <span className="field-label">Tanggal</span>
             <input className="input" type="date" required value={form.day_date} onChange={(e) => set('day_date', e.target.value)} data-testid="plan-date" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm">Jam (opsional)</span>
+            <span className="field-label">Jam (opsional)</span>
             <input className="input" type="time" value={form.start_time ?? ''} onChange={(e) => set('start_time', e.target.value || null)} data-testid="plan-time" />
           </label>
         </div>
         <label className="block">
-          <span className="mb-1 block text-sm">Link Maps (opsional)</span>
+          <span className="field-label">Link Maps (opsional)</span>
           <input className="input" inputMode="url" value={form.maps_url ?? ''} onChange={(e) => set('maps_url', e.target.value)} data-testid="plan-maps" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm">Catatan</span>
+          <span className="field-label">Catatan</span>
           <textarea className="input" rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="plan-notes" />
         </label>
 
         {item && (
-          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={() => setAsking(true)} data-testid="plan-delete">
+          <button type="button" className="w-full py-2 text-sm font-bold text-danger" disabled={busy} onClick={() => setAsking(true)} data-testid="plan-delete">
             Hapus item
           </button>
         )}
 
         <div className="sheet-footer space-y-2">
           {error && (
-            <p role="alert" className="text-sm text-red-700" data-testid="plan-error">
+            <p role="alert" className="text-sm text-danger" data-testid="plan-error">
               {error}
             </p>
           )}
