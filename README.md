@@ -35,7 +35,11 @@ Login memakai Email OTP berbasis kode, hanya untuk akun yang sudah ada (`shouldC
 
 ## Menjalankan migration
 
-Salin seluruh isi `supabase/migrations/0001_init_trip.sql` ke Supabase SQL Editor, lalu **Run**. Cukup sekali.
+Salin seluruh isi file ke Supabase SQL Editor, lalu **Run**. Urut, masing-masing cukup sekali:
+
+1. `supabase/migrations/0001_init_trip.sql`
+2. `supabase/migrations/0002_wishlist_link.sql` (tautan rencana ke wishlist). Jalankan **sebelum** versi app yang
+   memakainya di-deploy.
 
 **Peringatan "creates tables without enabling RLS" adalah false positive.** RLS diaktifkan di dalam blok `DO`,
 yang tidak terbaca oleh pemeriksa SQL Editor. Pilih **"Run without RLS"** supaya script yang jalan persis sama
@@ -51,13 +55,40 @@ group by 1, 2 order by 1;
 
 Harus muncul 4 tabel, semuanya `rowsecurity = true` dengan 4 policy.
 
+Cek hasil 0002 (harus 1 baris):
+
+```sql
+select column_name, data_type, is_nullable
+from information_schema.columns
+where table_schema = 'public' and table_name = 'trip_plan_items' and column_name = 'wishlist_id';
+```
+
 ## Cara membatalkan migration
+
+### Hanya 0002
+
+Data trip, rencana, pengeluaran, dan wishlist tetap ada. Yang hilang hanya tautan rencana ke wishlist.
+Kembalikan juga app ke versi sebelum fitur status wishlist, karena versi baru membutuhkan kolom ini.
+
+```sql
+begin;
+
+drop index public.trip_plan_items_wishlist_idx;
+alter table public.trip_plan_items drop constraint trip_plan_items_wishlist_fkey;
+alter table public.trip_plan_items drop column wishlist_id;
+alter table public.trip_wishlist drop constraint trip_wishlist_id_user_key;
+
+commit;
+```
+
+### Semua (0001 dan 0002)
 
 > ⚠️ **PERINGATAN: script ini MENGHAPUS SEMUA DATA TRIP** (trip, rencana, pengeluaran, wishlist) secara permanen.
 > Tidak bisa dibatalkan. Ekspor dulu datanya kalau masih diperlukan.
 
 Hanya menghapus objek milik Triplanner. Sengaja tanpa `cascade`: kalau ada objek lain yang bergantung pada
-tabel ini, script gagal dan tidak ada yang terhapus.
+tabel ini, script gagal dan tidak ada yang terhapus. Berlaku dengan atau tanpa 0002: `trip_plan_items` dihapus
+sebelum `trip_wishlist`, jadi tautannya ikut hilang lebih dulu.
 
 ```sql
 begin;
