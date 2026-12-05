@@ -5,6 +5,9 @@
   .input {
     @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base;
   }
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white p-4;
+  }
   .btn {
     @apply w-full rounded-lg bg-emerald-700 px-4 py-3 font-medium text-white disabled:opacity-50;
   }

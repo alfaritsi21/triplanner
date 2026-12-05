@@ -47,8 +47,8 @@ Form item/pengeluaran/wishlist berupa bottom sheet (`<dialog>`).
 - Catat cepat: tombol ➕, ketik nominal, Simpan; kategori terakhir sudah terpilih (2–3 tap).
   Tombol ada di detail trip, dan di beranda jika ada trip yang berjalan hari ini.
 - Warning kuning mulai 80% budget (config), merah jika > 100%.
-- Per hari dihitung dari tanggal lokal `spent_at`. Pengeluaran/rencana di luar tanggal trip
-  tetap dihitung, dikelompokkan "Di luar tanggal trip".
+- `spent_at` timestamptz (UTC). Per hari dan "hari ini" dihitung memakai tanggal Asia/Jakarta (`src/config/time.ts`).
+  Pengeluaran/rencana di luar tanggal trip tetap dihitung, dikelompokkan "Di luar tanggal trip".
 - Daftar pengeluaran bisa diedit dan dihapus.
 - Urutan rencana: jam, lalu urutan input.
 - Wishlist → rencana: pilih trip + tanggal, disalin; item wishlist tetap ada.
