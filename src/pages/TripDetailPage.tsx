@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router'
+import PlanDays from '../components/PlanDays'
 import { formatDate, formatRupiah } from '../config/format'
 import { useTrip } from '../lib/useTrip'
 
-/* Detail trip. Rencana per hari (tahap 4) dan ringkasan budget (tahap 5) menyusul. */
+/* Detail trip. Ringkasan budget (tahap 5) menyusul. */
 export default function TripDetailPage() {
   const { tripId } = useParams()
   const { trip, error } = useTrip(tripId)
@@ -29,6 +30,9 @@ export default function TripDetailPage() {
       </p>
       <p data-testid="trip-budget">Budget {formatRupiah(trip.budget_total)}</p>
       {trip.notes && <p className="whitespace-pre-wrap text-sm">{trip.notes}</p>}
+      <div className="pt-4">
+        <PlanDays key={trip.id} trip={trip} />
+      </div>
     </article>
   )
 }

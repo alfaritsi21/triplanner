@@ -1,0 +1,127 @@
+import { useState, type FormEvent } from 'react'
+import { CATEGORIES, PLAN_TYPES, type PlanType } from '../config/categories'
+import { supabase } from '../lib/supabase'
+import type { PlanItem, PlanItemInput } from '../lib/types'
+import { parseMapsUrl } from '../utils/url'
+import Chips from './Chips'
+import RupiahInput from './RupiahInput'
+import Sheet from './Sheet'
+
+/* Tambah (item kosong, tanggal = day) atau edit item rencana */
+export default function PlanItemForm({
+  tripId,
+  day,
+  item,
+  onClose,
+  onSaved,
+}: {
+  tripId: string
+  day: string
+  item?: PlanItem
+  onClose: () => void
+  onSaved: () => void
+}) {
+  const [form, setForm] = useState<PlanItemInput>(() => ({
+    day_date: item?.day_date ?? day,
+    start_time: item?.start_time?.slice(0, 5) ?? null,
+    title: item?.title ?? '',
+    type: item?.type ?? 'kuliner',
+    category: item?.category ?? PLAN_TYPES.kuliner.category,
+    estimated_cost: item?.estimated_cost ?? 0,
+    maps_url: item?.maps_url ?? null,
+    notes: item?.notes ?? '',
+  }))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const set = <K extends keyof PlanItemInput>(key: K, value: PlanItemInput[K]) => setForm((f) => ({ ...f, [key]: value }))
+
+  // Ganti jenis ikut mengganti kategori, kecuali kategorinya sudah dipilih sendiri
+  const setType = (type: PlanType) =>
+    setForm((f) => ({
+      ...f,
+      type,
+      category: f.category === PLAN_TYPES[f.type].category ? PLAN_TYPES[type].category : f.category,
+    }))
+
+  async function save(e: FormEvent) {
+    e.preventDefault()
+    const title = form.title.trim()
+    const maps_url = parseMapsUrl(form.maps_url ?? '')
+    if (!title) return setError('Judul wajib diisi.')
+    if (maps_url === undefined) return setError('Link Maps tidak valid.')
+
+    setBusy(true)
+    setError('')
+    const values = { ...form, title, maps_url }
+    const table = supabase.from('trip_plan_items')
+    const query = item ? table.update(values).eq('id', item.id) : table.insert({ ...values, trip_id: tripId })
+    const { error } = await query.select('id').single()
+    if (error) {
+      setBusy(false)
+      return setError(`Gagal menyimpan: ${error.message}`)
+    }
+    onSaved()
+  }
+
+  async function remove() {
+    if (!item || !confirm(`Hapus "${item.title}" dari rencana? Pengeluaran yang tertaut tetap disimpan.`)) return
+    setBusy(true)
+    const { error } = await supabase.from('trip_plan_items').delete().eq('id', item.id)
+    if (error) {
+      setBusy(false)
+      return setError(`Gagal menghapus: ${error.message}`)
+    }
+    onSaved()
+  }
+
+  return (
+    <Sheet title={item ? 'Edit rencana' : 'Tambah rencana'} onClose={onClose}>
+      <form onSubmit={save} className="space-y-4" data-testid="plan-form">
+        <label className="block">
+          <span className="mb-1 block text-sm">Judul</span>
+          <input className="input" required autoFocus={!item} value={form.title} onChange={(e) => set('title', e.target.value)} data-testid="plan-title" />
+        </label>
+        <Chips legend="Jenis" testId="plan-type" options={Object.keys(PLAN_TYPES) as PlanType[]} label={(t) => PLAN_TYPES[t].label} value={form.type} onChange={setType} />
+        <Chips legend="Kategori" testId="plan-category" options={CATEGORIES} value={form.category} onChange={(v) => set('category', v)} />
+        <label className="block">
+          <span className="mb-1 block text-sm">Estimasi biaya (Rp)</span>
+          <RupiahInput value={form.estimated_cost} onChange={(v) => set('estimated_cost', v)} data-testid="plan-cost" />
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block">
+            <span className="mb-1 block text-sm">Tanggal</span>
+            <input className="input" type="date" required value={form.day_date} onChange={(e) => set('day_date', e.target.value)} data-testid="plan-date" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm">Jam (opsional)</span>
+            <input className="input" type="time" value={form.start_time ?? ''} onChange={(e) => set('start_time', e.target.value || null)} data-testid="plan-time" />
+          </label>
+        </div>
+        <label className="block">
+          <span className="mb-1 block text-sm">Link Maps (opsional)</span>
+          <input className="input" inputMode="url" value={form.maps_url ?? ''} onChange={(e) => set('maps_url', e.target.value)} data-testid="plan-maps" />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm">Catatan</span>
+          <textarea className="input" rows={2} value={form.notes} onChange={(e) => set('notes', e.target.value)} data-testid="plan-notes" />
+        </label>
+
+        {error && (
+          <p role="alert" className="text-sm text-red-700" data-testid="plan-error">
+            {error}
+          </p>
+        )}
+
+        <button className="btn" disabled={busy} data-testid="plan-save">
+          Simpan
+        </button>
+        {item && (
+          <button type="button" className="w-full py-2 text-sm text-red-700" disabled={busy} onClick={remove} data-testid="plan-delete">
+            Hapus item
+          </button>
+        )}
+      </form>
+    </Sheet>
+  )
+}
