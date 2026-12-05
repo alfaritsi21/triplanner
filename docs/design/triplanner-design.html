@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Triplanner — referensi desain (gaya mawallet + floating)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E2DA;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:40px}
+header.doc{max-width:1200px;margin-bottom:32px;color:#2A1A12}
+header.doc h1{margin:0 0 8px;font-size:28px}
+header.doc p{margin:4px 0;color:#5C4A40;font-size:14px;line-height:1.6}
+.grid{display:flex;flex-wrap:wrap;gap:48px}
+.frame h2{font-size:14px;color:#5C4A40;margin:0 0 12px}
+.phone{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.4);width:390px;height:844px}
+.num{font-variant-numeric:tabular-nums}
+button{cursor:default}
+</style>
+</head>
+<body>
+<header class="doc">
+<h1>Triplanner — referensi desain</h1>
+<p>Gaya mengikuti app mawallet (krem, gradien merah-magenta, tile pastel, Plus Jakarta Sans) dengan efek floating (kartu tanpa border, terangkat oleh shadow; CTA melayang).</p>
+<p>Ini MOCKUP STATIS dengan data dummy: dipakai sebagai acuan visual (warna, radius, shadow, tipografi, layout). Jangan disalin mentah sebagai kode; terapkan ke komponen React yang sudah ada.</p>
+</header>
+<div class="grid">
+<section class="frame"><h2>1. Beranda / daftar trip</h2><div class="phone"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FBF4EC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2A1A12">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 20px 16px 14px">
+    <div style="width: 40px; height: 40px; border-radius: 999px; box-shadow: 0 8px 16px -8px rgba(190,24,93,0.6); background: linear-gradient(135deg, #DC2626, #BE185D); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">tp</div>
+    <div style="flex: 1">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 800">Triplanner</h1>
+      <div style="font-size: 13px; color: #7A655A">Sabtu, 13 Desember 2026</div>
+    </div>
+    <button aria-label="Wishlist" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); color: #BE185D; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    </button>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="font-size: 13px; font-weight: 700; color: #7A655A; letter-spacing: 0.3px">SEDANG BERJALAN</div>
+    <div style="border-radius: 22px; padding: 18px; color: #FFFFFF; background: linear-gradient(135deg, #C2410C, #9A3412); box-shadow: 0 22px 40px -16px rgba(154,52,18,0.6), 0 6px 12px -6px rgba(194,65,12,0.35)">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+        <div>
+          <div style="font-size: 17px; font-weight: 800">Kulineran Bandung</div>
+          <div style="font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 2px">Hari ke-2 dari 3 · 12–14 Des</div>
+        </div>
+        <span style="font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 999px; white-space: nowrap">Hampir habis</span>
+      </div>
+      <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-top: 14px">Sisa budget</div>
+      <div class="num" style="font-size: 30px; font-weight: 800; line-height: 1.15">Rp 255.000</div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px">
+        <div style="flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden"><div style="width: 83%; height: 100%; background: #FFFFFF; border-radius: 999px"></div></div>
+        <span class="num" style="font-size: 13px; font-weight: 800">83%</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #DCF5E7; border-radius: 18px; padding: 14px; box-shadow: 0 12px 24px -14px rgba(22,101,52,0.45)">
+        <div style="font-size: 12px; font-weight: 700; color: #166534">Pengeluaran hari ini</div>
+        <div class="num" style="font-size: 18px; font-weight: 800; color: #14532D; margin-top: 4px">Rp 385.000</div>
+        <div style="font-size: 12px; color: #166534; margin-top: 2px">dari rencana Rp 420rb</div>
+      </div>
+      <div style="background: #FCE4EC; border-radius: 18px; padding: 14px; box-shadow: 0 12px 24px -14px rgba(157,23,77,0.45)">
+        <div style="font-size: 12px; font-weight: 700; color: #9D174D">Wishlist</div>
+        <div class="num" style="font-size: 18px; font-weight: 800; color: #831843; margin-top: 4px">12 tempat</div>
+        <div style="font-size: 12px; color: #9D174D; margin-top: 2px">4 di Bandung</div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px">
+      <span style="font-size: 13px; font-weight: 700; color: #7A655A; letter-spacing: 0.3px">AKAN DATANG</span>
+      <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); color: #C2410C; font: inherit; font-size: 13px; font-weight: 700">+ Trip baru</button>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(120,60,30,0.35), 0 3px 8px -2px rgba(120,60,30,0.08)">
+      <div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 48px; height: 52px; border-radius: 14px; background: #DFF2FB; color: #0369A1; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 17px; font-weight: 800; line-height: 1">27</span><span style="font-size: 11px; font-weight: 700">Des</span>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 15px; font-weight: 700">Liburan Jogja</div>
+          <div style="font-size: 12px; color: #7A655A">27–30 Des · 9 rencana</div>
+        </div>
+        <div style="text-align: right">
+          <div class="num" style="font-size: 14px; font-weight: 800">Rp 2.500.000</div>
+          <div style="font-size: 12px; color: #7A655A">est. Rp 2,1 jt</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px">
+        <div style="width: 48px; height: 52px; border-radius: 14px; background: #E8E3FB; color: #5B21B6; display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 17px; font-weight: 800; line-height: 1">10</span><span style="font-size: 11px; font-weight: 700">Jan</span>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 15px; font-weight: 700">Kulineran Bogor</div>
+          <div style="font-size: 12px; color: #7A655A">10 Jan · 1 hari · 5 rencana</div>
+        </div>
+        <div style="text-align: right">
+          <div class="num" style="font-size: 14px; font-weight: 800">Rp 400.000</div>
+          <div style="font-size: 12px; color: #B45309; font-weight: 600">est. lewat Rp 35rb</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size: 13px; font-weight: 700; color: #7A655A; letter-spacing: 0.3px; margin-top: 4px">SELESAI</div>
+    <div style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 14px 30px -16px rgba(120,60,30,0.35), 0 3px 8px -2px rgba(120,60,30,0.08); display: flex; gap: 12px; align-items: center; padding: 14px 16px">
+      <div style="flex: 1; min-width: 0">
+        <div style="font-size: 15px; font-weight: 700">Weekend Garut</div>
+        <div style="font-size: 12px; color: #7A655A">15–16 Nov · habis Rp 860rb dari Rp 1 jt</div>
+      </div>
+      <span style="font-size: 12px; font-weight: 700; color: #166534; background: #DCF5E7; padding: 4px 10px; border-radius: 999px">Hemat 14%</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 24px">
+    <button style="width: 100%; height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #DC2626, #BE185D); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 16px 32px -10px rgba(190,24,93,0.55), 0 4px 10px -4px rgba(220,38,38,0.35)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Catat · Kulineran Bandung
+    </button>
+  </div>
+</div></div></section><section class="frame"><h2>2. Detail trip — status: Aman</h2><div class="phone"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FBF4EC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2A1A12">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 18px 16px 12px">
+    <button aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2">Kulineran Bandung</h1>
+      <div style="font-size: 13px; color: #7A655A; margin-top: 2px">Bandung · 12–14 Des 2026</div>
+    </div>
+    <button aria-label="Edit trip" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    </button>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="border-radius: 22px; padding: 18px; color: #FFFFFF; background: linear-gradient(135deg, #15803D, #0F766E); box-shadow: 0 22px 40px -16px rgba(15,118,110,0.6), 0 6px 12px -6px rgba(21,128,61,0.35)">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700">Sisa budget</span>
+        <span style="font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 999px">Aman</span>
+      </div>
+      <div class="num" style="font-size: 38px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px; line-height: 1.1">Rp 825.000</div>
+      <div style="font-size: 13px; font-weight: 600; margin-top: 6px; opacity: 0.95">Masih longgar, terpakai 45% dari budget.</div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px">
+        <div style="flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden">
+          <div style="height: 100%; border-radius: 999px; background: #FFFFFF; width: 45%"></div>
+        </div>
+        <span class="num" style="font-size: 13px; font-weight: 800">45%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; background: rgba(0,0,0,0.16); border-radius: 16px; padding: 12px">
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Budget</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.500.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Estimasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.240.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Realisasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 675.000</div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; padding: 4px; background: #F3E6D8; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(120,60,30,0.1)">
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: #FFFFFF; color: #C2410C; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 6px 14px -6px rgba(194,65,12,0.4)">Rencana</button>
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: transparent; color: #6B5549; font: inherit; font-size: 14px; font-weight: 600">Pengeluaran</button>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(120,60,30,0.35), 0 3px 8px -2px rgba(120,60,30,0.08)">
+      <div style="background: #FDE9D9; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 15px; font-weight: 800; color: #9A3412">Sab, 13 Des</span>
+          <span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #C2410C; padding: 2px 8px; border-radius: 999px">Hari ini</span>
+        </div>
+        <div class="num" style="font-size: 12px; font-weight: 700; color: #9A3412">Rp 385rb / Rp 420rb</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700; text-decoration: line-through; color: #7A655A">Kupat Tahu Gempol</div>
+          <div style="font-size: 12px; color: #7A655A">08.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700; color: #7A655A">Rp 25.000</div>
+        <span aria-label="Selesai" role="img" style="width: 24px; height: 24px; border-radius: 8px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #DFF2FB; color: #0369A1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Tangkuban Parahu</div>
+          <div style="font-size: 12px; color: #7A655A">10.30 · Tiket/Masuk</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 60.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Bakso Boedjangan</div>
+          <div style="font-size: 12px; color: #7A655A">13.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 45.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #E8E3FB; color: #5B21B6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Jalan malam di Braga</div>
+          <div style="font-size: 12px; color: #7A655A">19.00 · Lain-lain</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 50.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+    </div>
+
+    <button style="height: 44px; border-radius: 14px; border: 1.5px dashed #E2CBB5; background: transparent; color: #9A3412; font: inherit; font-size: 14px; font-weight: 700">+ Tambah rencana</button>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 24px">
+    <button style="width: 100%; height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #DC2626, #BE185D); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 16px 32px -10px rgba(190,24,93,0.55), 0 4px 10px -4px rgba(220,38,38,0.35)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Catat pengeluaran
+    </button>
+  </div>
+</div></div></section><section class="frame"><h2>2. Detail trip — status: Hampir habis</h2><div class="phone"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FBF4EC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2A1A12">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 18px 16px 12px">
+    <button aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2">Kulineran Bandung</h1>
+      <div style="font-size: 13px; color: #7A655A; margin-top: 2px">Bandung · 12–14 Des 2026</div>
+    </div>
+    <button aria-label="Edit trip" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    </button>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="border-radius: 22px; padding: 18px; color: #FFFFFF; background: linear-gradient(135deg, #C2410C, #9A3412); box-shadow: 0 22px 40px -16px rgba(154,52,18,0.6), 0 6px 12px -6px rgba(194,65,12,0.35)">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700">Sisa budget</span>
+        <span style="font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 999px">Hampir habis</span>
+      </div>
+      <div class="num" style="font-size: 38px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px; line-height: 1.1">Rp 255.000</div>
+      <div style="font-size: 13px; font-weight: 600; margin-top: 6px; opacity: 0.95">Sisa ±Rp 127rb per hari untuk 2 hari lagi.</div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px">
+        <div style="flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden">
+          <div style="height: 100%; border-radius: 999px; background: #FFFFFF; width: 83%"></div>
+        </div>
+        <span class="num" style="font-size: 13px; font-weight: 800">83%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; background: rgba(0,0,0,0.16); border-radius: 16px; padding: 12px">
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Budget</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.500.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Estimasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.240.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Realisasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.245.000</div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; padding: 4px; background: #F3E6D8; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(120,60,30,0.1)">
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: #FFFFFF; color: #C2410C; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 6px 14px -6px rgba(194,65,12,0.4)">Rencana</button>
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: transparent; color: #6B5549; font: inherit; font-size: 14px; font-weight: 600">Pengeluaran</button>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(120,60,30,0.35), 0 3px 8px -2px rgba(120,60,30,0.08)">
+      <div style="background: #FDE9D9; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 15px; font-weight: 800; color: #9A3412">Sab, 13 Des</span>
+          <span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #C2410C; padding: 2px 8px; border-radius: 999px">Hari ini</span>
+        </div>
+        <div class="num" style="font-size: 12px; font-weight: 700; color: #9A3412">Rp 385rb / Rp 420rb</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700; text-decoration: line-through; color: #7A655A">Kupat Tahu Gempol</div>
+          <div style="font-size: 12px; color: #7A655A">08.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700; color: #7A655A">Rp 25.000</div>
+        <span aria-label="Selesai" role="img" style="width: 24px; height: 24px; border-radius: 8px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #DFF2FB; color: #0369A1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Tangkuban Parahu</div>
+          <div style="font-size: 12px; color: #7A655A">10.30 · Tiket/Masuk</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 60.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Bakso Boedjangan</div>
+          <div style="font-size: 12px; color: #7A655A">13.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 45.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #E8E3FB; color: #5B21B6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Jalan malam di Braga</div>
+          <div style="font-size: 12px; color: #7A655A">19.00 · Lain-lain</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 50.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+    </div>
+
+    <button style="height: 44px; border-radius: 14px; border: 1.5px dashed #E2CBB5; background: transparent; color: #9A3412; font: inherit; font-size: 14px; font-weight: 700">+ Tambah rencana</button>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 24px">
+    <button style="width: 100%; height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #DC2626, #BE185D); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 16px 32px -10px rgba(190,24,93,0.55), 0 4px 10px -4px rgba(220,38,38,0.35)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Catat pengeluaran
+    </button>
+  </div>
+</div></div></section><section class="frame"><h2>2. Detail trip — status: Lewat budget</h2><div class="phone"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FBF4EC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2A1A12">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 18px 16px 12px">
+    <button aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2">Kulineran Bandung</h1>
+      <div style="font-size: 13px; color: #7A655A; margin-top: 2px">Bandung · 12–14 Des 2026</div>
+    </div>
+    <button aria-label="Edit trip" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(120,60,30,0.35); display: flex; align-items: center; justify-content: center; color: #2A1A12">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    </button>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="border-radius: 22px; padding: 18px; color: #FFFFFF; background: linear-gradient(135deg, #BE123C, #9F1239); box-shadow: 0 22px 40px -16px rgba(159,18,57,0.6), 0 6px 12px -6px rgba(190,18,60,0.35)">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700">Sisa budget</span>
+        <span style="font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 999px">Lewat budget</span>
+      </div>
+      <div class="num" style="font-size: 38px; font-weight: 800; letter-spacing: -0.5px; margin-top: 8px; line-height: 1.1">−Rp 140.000</div>
+      <div style="font-size: 13px; font-weight: 600; margin-top: 6px; opacity: 0.95">Sudah lewat Rp 140rb dari budget trip.</div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px">
+        <div style="flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); overflow: hidden">
+          <div style="height: 100%; border-radius: 999px; background: #FFFFFF; width: 100%"></div>
+        </div>
+        <span class="num" style="font-size: 13px; font-weight: 800">109%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; background: rgba(0,0,0,0.16); border-radius: 16px; padding: 12px">
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Budget</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.500.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Estimasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.240.000</div></div>
+        <div><div style="font-size: 11px; font-weight: 600; opacity: 0.9">Realisasi</div><div class="num" style="font-size: 13px; font-weight: 800; margin-top: 2px">Rp 1.640.000</div></div>
+      </div>
+    </div>
+
+    <div style="display: flex; padding: 4px; background: #F3E6D8; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(120,60,30,0.1)">
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: #FFFFFF; color: #C2410C; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 6px 14px -6px rgba(194,65,12,0.4)">Rencana</button>
+      <button style="flex: 1; height: 40px; border: 0; border-radius: 999px; background: transparent; color: #6B5549; font: inherit; font-size: 14px; font-weight: 600">Pengeluaran</button>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(120,60,30,0.35), 0 3px 8px -2px rgba(120,60,30,0.08)">
+      <div style="background: #FDE9D9; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="font-size: 15px; font-weight: 800; color: #9A3412">Sab, 13 Des</span>
+          <span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #C2410C; padding: 2px 8px; border-radius: 999px">Hari ini</span>
+        </div>
+        <div class="num" style="font-size: 12px; font-weight: 700; color: #9A3412">Rp 385rb / Rp 420rb</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700; text-decoration: line-through; color: #7A655A">Kupat Tahu Gempol</div>
+          <div style="font-size: 12px; color: #7A655A">08.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700; color: #7A655A">Rp 25.000</div>
+        <span aria-label="Selesai" role="img" style="width: 24px; height: 24px; border-radius: 8px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #DFF2FB; color: #0369A1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Tangkuban Parahu</div>
+          <div style="font-size: 12px; color: #7A655A">10.30 · Tiket/Masuk</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 60.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F5ECE2">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #FDE9D9; color: #C2410C; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3"/><path d="M7 12v9"/><path d="M17 21V3c-2 0-4 2-4 6v4h4"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Bakso Boedjangan</div>
+          <div style="font-size: 12px; color: #7A655A">13.00 · Makan</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 45.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #E8E3FB; color: #5B21B6; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        </div>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 700">Jalan malam di Braga</div>
+          <div style="font-size: 12px; color: #7A655A">19.00 · Lain-lain</div>
+        </div>
+        <div class="num" style="font-size: 13px; font-weight: 700">Rp 50.000</div>
+        <span aria-label="Belum" role="img" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid #E2D2C2; box-sizing: border-box"></span>
+      </div>
+    </div>
+
+    <button style="height: 44px; border-radius: 14px; border: 1.5px dashed #E2CBB5; background: transparent; color: #9A3412; font: inherit; font-size: 14px; font-weight: 700">+ Tambah rencana</button>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 24px">
+    <button style="width: 100%; height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #DC2626, #BE185D); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 16px 32px -10px rgba(190,24,93,0.55), 0 4px 10px -4px rgba(220,38,38,0.35)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Catat pengeluaran
+    </button>
+  </div>
+</div></div></section><section class="frame"><h2>3. Bottom sheet catat pengeluaran (keyboard terbuka)</h2><div class="phone"><div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #FBF4EC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2A1A12">
+
+  <div aria-hidden="true" style="padding: 18px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="height: 44px; border-radius: 14px; background: #FFFFFF"></div>
+    <div style="height: 200px; border-radius: 22px; background: linear-gradient(135deg, #C2410C, #9A3412)"></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(42,26,18,0.5)"></div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; display: flex; flex-direction: column; box-shadow: 0 -18px 40px -12px rgba(42,26,18,0.35)">
+    <div style="padding: 10px 20px 0">
+      <div style="width: 40px; height: 5px; border-radius: 999px; background: #E6D6C6; margin: 0 auto"></div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px">
+        <div style="flex: 1">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 800">Catat pengeluaran</h1>
+          <div style="font-size: 13px; color: #7A655A">Kulineran Bandung · Sab, 13 Des</div>
+        </div>
+        <button aria-label="Tutup" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #F6EDE4; color: #6B5549; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <label for="nominal" style="display: block; font-size: 12px; font-weight: 700; color: #7A655A; margin-top: 14px">Nominal</label>
+      <div style="display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid #C2410C; padding: 4px 0 6px">
+        <span style="font-size: 22px; font-weight: 800; color: #7A655A">Rp</span>
+        <input id="nominal" class="num" value="35.000" inputmode="numeric" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 34px; font-weight: 800; color: #2A1A12; background: transparent; padding: 0">
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #FDE9D9; color: #9A3412; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">
+        Sisa setelah ini <span class="num">Rp 220.000</span>
+      </div>
+
+      <div style="font-size: 12px; font-weight: 700; color: #7A655A; margin-top: 14px">Kategori</div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+        <button aria-pressed="true" style="height: 44px; border-radius: 14px; border: 1.5px solid #C2410C; background: #FDE9D9; color: #9A3412; box-shadow: 0 8px 16px -8px rgba(194,65,12,0.45); font: inherit; font-size: 13px; font-weight: 700">Makan</button>
+        <button aria-pressed="false" style="height: 44px; border-radius: 14px; border: 1px solid #F1E6DA; background: #FFFFFF; color: #4A3A31; box-shadow: 0 4px 10px -6px rgba(120,60,30,0.25); font: inherit; font-size: 13px; font-weight: 600">Transport</button>
+        <button aria-pressed="false" style="height: 44px; border-radius: 14px; border: 1px solid #F1E6DA; background: #FFFFFF; color: #4A3A31; box-shadow: 0 4px 10px -6px rgba(120,60,30,0.25); font: inherit; font-size: 13px; font-weight: 600">Tiket/Masuk</button>
+        <button aria-pressed="false" style="height: 44px; border-radius: 14px; border: 1px solid #F1E6DA; background: #FFFFFF; color: #4A3A31; box-shadow: 0 4px 10px -6px rgba(120,60,30,0.25); font: inherit; font-size: 13px; font-weight: 600">Penginapan</button>
+        <button aria-pressed="false" style="height: 44px; border-radius: 14px; border: 1px solid #F1E6DA; background: #FFFFFF; color: #4A3A31; box-shadow: 0 4px 10px -6px rgba(120,60,30,0.25); font: inherit; font-size: 13px; font-weight: 600">Oleh-oleh</button>
+        <button aria-pressed="false" style="height: 44px; border-radius: 14px; border: 1px solid #F1E6DA; background: #FFFFFF; color: #4A3A31; box-shadow: 0 4px 10px -6px rgba(120,60,30,0.25); font: inherit; font-size: 13px; font-weight: 600">Lain-lain</button>
+      </div>
+
+      <label for="catatan" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Catatan</label>
+      <input id="catatan" placeholder="Catatan (opsional), mis. es cendol Elizabeth" style="width: 100%; box-sizing: border-box; height: 46px; margin-top: 12px; border-radius: 14px; border: 1px solid #EFE2D4; background: #FBF7F2; padding: 0 14px; font: inherit; font-size: 14px; color: #2A1A12">
+      <button style="margin-top: 6px; height: 40px; padding: 0; border: 0; background: transparent; color: #9A3412; font: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px">
+        Atur waktu &amp; tautkan ke rencana
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div style="padding: 10px 16px 12px; background: #FFFFFF">
+      <button style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #DC2626, #BE185D); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 800; box-shadow: 0 16px 32px -10px rgba(190,24,93,0.55), 0 4px 10px -4px rgba(220,38,38,0.35)">Simpan</button>
+    </div>
+
+    <div aria-hidden="true" style="background: #D9D2CB; padding: 8px 6px 22px; box-shadow: inset 0 1px 0 rgba(0,0,0,0.06); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">1</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">2</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">3</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">4</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">5</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">6</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">7</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">8</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">9</div>
+      <div style="height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #4A3A31">000</div>
+      <div style="height: 44px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500">0</div>
+      <div style="height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #4A3A31">⌫</div>
+    </div>
+  </div>
+</div></div></section>
+</div>
+</body>
+</html>
